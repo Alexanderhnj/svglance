@@ -1,40 +1,49 @@
-# Contributing
+# Contributing to SVGlance
 
-Thanks for considering a contribution to SVGlance.
+Thanks for helping. SVGlance is a small project, so the simplest contributions help the most.
 
-## Local Setup
+## Report an SVG that looks wrong
 
-Requirements:
+This is the most useful thing you can do. [Open an issue](https://github.com/Alexanderhnj/svglance/issues/new/choose) with
+the "An SVG looks wrong" form and add the file, or a small one with the same problem. Only share files you are allowed to
+share.
 
-- macOS 13 or later
-- Xcode 15 or later
-- Swift 5.9 or later
+## Work on the code
 
-Build:
+1. Fork the repository and make a branch.
+2. Build the app and run the tests as described in the [README](README.md#build-from-source).
+3. Keep the change small. One fix or feature per pull request.
+4. Open a pull request against `main` and fill in the template.
 
-```sh
-xcodebuild -project "SVG Glance.xcodeproj" -scheme SVGlance -configuration Debug build
-```
+### What a pull request needs
 
-Release build:
+- **The tests pass.** They run on every pull request.
+- **A test for the change** if it touches reading SVGs, icons, folders or watching. The test should fail without your change.
+- **You tried it.** Use a folder with copies, and the build command from the README. It keeps your build apart from an
+  SVGlance you have installed.
+- **Pictures** in light and dark mode if it changes how something looks.
 
-```sh
-./scripts/build-release.sh
-```
+### What to keep in mind
 
-## Guidelines
+- SVGlance stays small, native and private. No packages without talking about it in an issue first, and nothing that
+  sends files anywhere.
+- The app stays in the sandbox and only touches folders the user chose. It never changes the contents of an SVG.
+- Drawing and folder work stays off the main thread, so the app never freezes on a large file.
+- Everything works with the keyboard and has a name in VoiceOver.
+- Words in the app are plain and short.
+- Change `project.yml` and run `xcodegen`, not the project file. Icons and pictures come from `design/`; run
+  `scripts/make-icons.sh` after changing them.
 
-- Keep the app sandboxed.
-- Do not add package dependencies unless they are clearly justified.
-- Keep SVG rendering local.
-- Be careful with folder access. SVGlance should only scan user-approved folders.
-- Document user-facing limitations clearly, especially macOS Quick Look routing behavior.
+### Taking screenshots
 
-## Useful Manual Tests
+Debug builds without the sandbox (add `CODE_SIGN_ENTITLEMENTS=` to the build command) read these variables:
 
-- White SVG on transparent background is visible.
-- Colored SVG remains visible and centered.
-- SVG without `viewBox` but with `width` and `height` scales correctly.
-- Malformed SVG shows a fallback message.
-- SVG over 10 MB shows a fallback message.
-- New SVGs dropped into approved folders receive Finder icon treatment.
+| Variable | What |
+|---|---|
+| `SVGLANCE_TEST_FOLDERS` | Folders to use, with `:` between them, in place of the saved ones |
+| `SVGLANCE_TEST_OPEN` | What to open: `first`, `folders`, `about`, `popover` or `viewer` |
+| `SVGLANCE_TEST_DARK` | `1` for dark mode, `0` for light |
+
+## License
+
+By contributing you agree that your contribution is released under the [MIT License](LICENSE).
