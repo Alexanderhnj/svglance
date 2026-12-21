@@ -2,24 +2,21 @@
 
 Your SVG files stay on your Mac. SVGlance has no account, no analytics and no crash reports.
 
-## The app
+**Files.** When you turn it on, SVGlance looks through your home folder for files that end in `.svg`, gives them icons, and
+watches for new ones. It does not open other kinds of files. macOS asks before it can look in Desktop, Documents and
+Downloads, and you can leave out folders or only choose a few. Your choices are kept on your Mac.
 
-**Files.** SVGlance can only read the folders you choose and the files you open. macOS makes sure of that. In those
-folders it looks for SVG files, gives them icons, and watches for changes. The list of folders is kept on your Mac.
+**Keys.** If you turn on the Space key for Finder, macOS asks you to allow SVGlance under Accessibility. SVGlance then sees
+the keys you press while Finder is in front, and only reacts to Space, Command-Y and Escape. It does not see keys in other
+apps, and it never stores or sends any. It is off until you turn it on.
 
-**Internet.** Once a day SVGlance asks GitHub for the number of the newest version. GitHub sees your IP address, as any
-website does, and the name "SVGlance". Nothing else is sent. You can turn this off in Settings, under "Check for updates
-once a day". Then SVGlance only asks when you choose "Check for Updates…".
+**Internet.** Once a day SVGlance asks GitHub if there is a newer version, and downloads it if there is. GitHub sees your IP
+address, as any website does, and the name and version of SVGlance. Nothing else is sent. You can turn this off in Settings.
+Then SVGlance only asks when you choose "Check for Updates…".
 
 SVG files can link to web addresses and other files. SVGlance never loads them.
 
-**Stopping.** Remove a folder from the menu or in Settings and SVGlance loses access to it. You can have the icons
-removed at the same time.
-
-## The website
-
-The website, svglance.vercel.app, uses Vercel Web Analytics to count visits and clicks on the download button. It does
-not use cookies. The download itself comes from GitHub, which counts downloads.
+**Stopping.** Turn the icons off in Settings, and SVGlance stops looking. It can take its icons away at the same time.
 
 ## Questions
 

@@ -4,26 +4,29 @@
 
 New
 
+- One switch gives every SVG in your home folder an icon you can see. New files get theirs by themselves.
+- Press Space on an SVG in Finder to see it on a background that fits. You turn this on in Settings.
+- Updates install by themselves, and SVGlance can be installed with Homebrew.
+- Signed and checked by Apple, so macOS no longer warns you.
 - A new icon, and a new look for the whole app.
 - Finder icons that fit the drawing: light drawings on a dark tile, dark drawings on a light one.
 - A new viewer with zoom, drag, trackpad gestures, keyboard shortcuts and menus. It follows the file when you save it in
   your editor, and you can drop files on it.
 - Copy as PNG, copy the SVG code, and choose the size when you export.
-- Settings, with "Open at login" and a switch for the update check.
-- Stop watching a folder and remove its icons.
+- Leave folders out, take the icons away again, and hide the menu bar icon.
 
 Better
 
-- Icons are made about 8 times faster, and files that already have the right icon are skipped.
+- Icons are made about 25 times faster and take a tenth of the space. Files that already have the right icon are skipped.
+- A broken or harmful file can no longer stop the app. Icons are drawn by a separate helper in a sandbox.
 - Files up to 50 MB open in the viewer, and large files no longer freeze the app.
-- Folders inside your folders are watched too, and changes made while SVGlance was closed are picked up.
 - SVGlance no longer makes itself the app for SVG files on its own. You choose, in Settings.
 - Giving a file an icon no longer changes its modified date.
 - Icons you picked yourself are left alone, and iCloud files are not downloaded.
-- Folders on a disk that is not connected stay in the list.
-- The update check no longer interrupts you. A new version shows up in the menu.
 - Files with a mistake say which line it is on, and keep the normal icon.
 - Drawings are shown exactly as they are. Earlier versions could stretch or move some of them.
+
+After updating from 0.1, choose Turn On once. The old list of folders is not used anymore.
 
 ## 0.1.5 - 2026-06-23
 

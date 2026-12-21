@@ -19,7 +19,7 @@ share.
 
 - **The tests pass.** They run on every pull request.
 - **A test for the change** if it touches reading SVGs, icons, folders or watching. The test should fail without your change.
-- **You tried it.** Use a folder with copies, and the build command from the README. It keeps your build apart from an
+- **You tried it.** `scripts/try-app.sh` runs a debug build on sample files. By hand, use a folder with copies and the build command from the README. It keeps your build apart from an
   SVGlance you have installed.
 - **Pictures** in light and dark mode if it changes how something looks.
 
@@ -27,7 +27,7 @@ share.
 
 - SVGlance stays small, native and private. No packages without talking about it in an issue first, and nothing that
   sends files anywhere.
-- The app stays in the sandbox and only touches folders the user chose. It never changes the contents of an SVG.
+- Files nobody opened on purpose are only drawn by the helper in its sandbox. Nothing changes the contents of an SVG.
 - Drawing and folder work stays off the main thread, so the app never freezes on a large file.
 - Everything works with the keyboard and has a name in VoiceOver.
 - Words in the app are plain and short.
@@ -36,12 +36,12 @@ share.
 
 ### Taking screenshots
 
-Debug builds without the sandbox (add `CODE_SIGN_ENTITLEMENTS=` to the build command) read these variables:
+Debug builds read these variables:
 
 | Variable | What |
 |---|---|
-| `SVGLANCE_TEST_FOLDERS` | Folders to use, with `:` between them, in place of the saved ones |
-| `SVGLANCE_TEST_OPEN` | What to open: `first`, `folders`, `about`, `popover` or `viewer` |
+| `SVGLANCE_TEST_HOME` | A folder with sample files to use as the home folder, so your own files stay as they are |
+| `SVGLANCE_TEST_OPEN` | What to open: `first`, `folders`, `about` or `popover` |
 | `SVGLANCE_TEST_DARK` | `1` for dark mode, `0` for light |
 
 ## License
