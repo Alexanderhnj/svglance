@@ -1,0 +1,91 @@
+# The Xcode project is generated from this file. Change it here, then run `xcodegen`.
+name: SVG Glance
+options:
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+settings:
+  base:
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "7"
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: 2M22F8FTD7
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    # Tests and trial builds change this, so they never share settings with an installed SVGlance.
+    SVGLANCE_BUNDLE_ID: com.svglance.app
+targets:
+  SVGlance:
+    type: application
+    platform: macOS
+    sources:
+      - path: SVG Glance
+      - path: SVGlanceShared
+    dependencies:
+      - target: SVGlanceQuickLook
+      - target: SVGlanceThumbnail
+    settings:
+      base:
+        PRODUCT_NAME: SVGlance
+        PRODUCT_BUNDLE_IDENTIFIER: $(SVGLANCE_BUNDLE_ID)
+        INFOPLIST_FILE: SVG Glance/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SVG Glance/SVGlance.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  SVGlanceQuickLook:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: SVGlanceQuickLook
+      - path: SVGlanceShared
+    dependencies:
+      - sdk: Quartz.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SVGLANCE_BUNDLE_ID).quicklook
+        INFOPLIST_FILE: SVGlanceQuickLook/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SVGlanceQuickLook/SVGlanceQuickLook.entitlements
+        SKIP_INSTALL: YES
+  SVGlanceThumbnail:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: SVGlanceThumbnail
+      - path: SVGlanceShared
+    dependencies:
+      - sdk: QuickLookThumbnailing.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SVGLANCE_BUNDLE_ID).thumbnail
+        INFOPLIST_FILE: SVGlanceThumbnail/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SVGlanceThumbnail/SVGlanceThumbnail.entitlements
+        SKIP_INSTALL: YES
+  # Runs on its own, without starting the app, so tests never touch your folders or settings.
+  SVGlanceTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: SVGlanceTests
+      - path: SVGlanceShared
+      - path: SVG Glance/Folders
+      - path: SVG Glance/Viewer/CanvasGeometry.swift
+      - path: SVG Glance/Viewer/PNGExport.swift
+      - path: SVG Glance/App/UpdateChecker.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.svglance.tests
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: NO
+schemes:
+  SVGlance:
+    build:
+      targets:
+        SVGlance: all
+        SVGlanceTests: [test]
+    test:
+      targets: [SVGlanceTests]
+    archive:
+      config: Release
