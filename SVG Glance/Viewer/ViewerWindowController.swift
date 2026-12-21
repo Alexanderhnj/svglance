@@ -18,6 +18,9 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
     private var watcher: FolderWatcher?
     private var loadTask: Task<Void, Never>?
     private var shownChange: Date?
+    /// While a file loads, the canvas still shows the one before it. That one must not be copied or exported.
+    private var isLoading = false
+    private var artwork: SVGArtwork? { isLoading ? nil : canvas.artwork }
 
     init(url: URL, keeper: FolderKeeper) {
         self.url = url
@@ -87,13 +90,18 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
         let url = url
         shownChange = changeDate(of: url)
         loadTask?.cancel()
-        if !keepingView { titleItem.show(url.lastPathComponent, detail: " ") }
+        if !keepingView {
+            isLoading = true
+            titleItem.show(url.lastPathComponent, detail: " ")
+            window?.toolbar?.validateVisibleItems()
+        }
         loadTask = Task {
             let result = await Task.detached { () -> Result<SVGArtwork, SVGProblem> in
                 do throws(SVGProblem) { return .success(try SVGArtwork.load(url, limit: SVGArtwork.viewerLimit)) }
                 catch { return .failure(error) }
             }.value
             guard !Task.isCancelled else { return }
+            isLoading = false
             switch result {
             case .success(let artwork):
                 canvas.show(.artwork(artwork), name: url.lastPathComponent, keepingView: keepingView)
@@ -139,7 +147,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func reloadIfChanged() {
-        if changeDate(of: url) != shownChange { load(keepingView: canvas.artwork != nil) }
+        if changeDate(of: url) != shownChange { load(keepingView: artwork != nil) }
     }
 
     func windowDidBecomeKey(_ notification: Notification) { reloadIfChanged() }
@@ -215,7 +223,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
         let values = try? url.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey])
         let date = Date.FormatStyle(date: .abbreviated, time: .shortened)
         var rows = [("Name", url.lastPathComponent)]
-        if let artwork = canvas.artwork { rows.append(("Drawing", artwork.sizeText)) }
+        if let artwork { rows.append(("Drawing", artwork.sizeText)) }
         rows.append(("File size", fileSizeText(url)))
         if let created = values?.creationDate { rows.append(("Created", created.formatted(date))) }
         if let changed = values?.contentModificationDate { rows.append(("Changed", changed.formatted(date))) }
@@ -249,7 +257,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
     }
 
     @objc func exportPNG(_ sender: Any?) {
-        guard let artwork = canvas.artwork, let window else { return }
+        guard let artwork, let window else { return }
         let turns = canvas.geometry.quarterTurns
         let picker = NSPopUpButton()
         picker.addItems(withTitles: PNGSize.allCases.map { $0.title(for: artwork.size) })
@@ -279,7 +287,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
     }
 
     @objc func copy(_ sender: Any?) {
-        guard let artwork = canvas.artwork,
+        guard let artwork,
               let png = artwork.pngData(longestSide: PNGSize.px1024.longestSide(for: artwork.size), quarterTurns: canvas.geometry.quarterTurns)
         else { return NSSound.beep() }
         NSPasteboard.general.clearContents()
@@ -302,7 +310,7 @@ extension ViewerWindowController: NSMenuItemValidation, NSToolbarItemValidation 
 
     private func isAllowed(_ action: Selector?) -> Bool {
         guard let action, Self.needsArtwork.contains(action) else { return true }
-        return canvas.artwork != nil
+        return artwork != nil
     }
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {

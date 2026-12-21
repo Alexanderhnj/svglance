@@ -14,10 +14,11 @@ New
 
 Better
 
-- Icons are made about 9 times faster, and files that already have the right icon are skipped.
+- Icons are made about 8 times faster, and files that already have the right icon are skipped.
 - Files up to 50 MB open in the viewer, and large files no longer freeze the app.
 - Folders inside your folders are watched too, and changes made while SVGlance was closed are picked up.
 - SVGlance no longer makes itself the app for SVG files on its own. You choose, in Settings.
+- Giving a file an icon no longer changes its modified date.
 - Icons you picked yourself are left alone, and iCloud files are not downloaded.
 - Folders on a disk that is not connected stay in the list.
 - The update check no longer interrupts you. A new version shows up in the menu.

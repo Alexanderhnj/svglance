@@ -25,6 +25,29 @@ struct FinderIconTests {
         #expect(FinderIcon.update(file) == .upToDate)
     }
 
+    @Test func keepsTheModifiedDate() throws {
+        let folder = try TemporaryFolder()
+        let file = try folder.write("star.svg")
+        let date = Date(timeIntervalSince1970: 1_600_000_000)
+        func modified() throws -> Date? { try FileManager.default.attributesOfItem(atPath: file.path)[.modificationDate] as? Date }
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: file.path)
+        #expect(FinderIcon.update(file) == .updated)
+        #expect(try modified() == date)
+        #expect(FinderIcon.update(file) == .upToDate)
+        #expect(FinderIcon.remove(file))
+        #expect(try modified() == date)
+    }
+
+    @Test func noticesAnEditOfTheSameLength() throws {
+        let folder = try TemporaryFolder()
+        let file = try folder.write("star.svg")
+        _ = FinderIcon.update(file)
+        let handle = try FileHandle(forWritingTo: file)
+        try handle.write(contentsOf: Data(Drawing.whiteStar.replacingOccurrences(of: "white", with: "green").utf8))
+        try handle.close()
+        #expect(FinderIcon.update(file) == .updated)
+    }
+
     @Test func drawsAgainAfterAChange() throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
