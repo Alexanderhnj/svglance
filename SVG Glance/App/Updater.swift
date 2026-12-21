@@ -15,7 +15,7 @@ final class Updater: NSObject, ObservableObject, SPUUpdaterDelegate, @preconcurr
     var isAvailable: Bool { controller != nil }
 
     func start() {
-        guard Bundle.main.bundleIdentifier == "com.svglance.app" else { return }
+        guard Bundle.main.bundleIdentifier == "com.svglance.app" || testFeed != nil else { return }
         controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self, userDriverDelegate: self)
     }
 
@@ -46,6 +46,17 @@ final class Updater: NSObject, ObservableObject, SPUUpdaterDelegate, @preconcurr
         installIfWaiting()
         return true
     }
+
+    /// Trial builds can update from a feed of their own.
+    private var testFeed: String? {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["SVGLANCE_TEST_FEED"]
+        #else
+        nil
+        #endif
+    }
+
+    func feedURLString(for updater: SPUUpdater) -> String? { testFeed }
 
     var supportsGentleScheduledUpdateReminders: Bool { true }
 }
