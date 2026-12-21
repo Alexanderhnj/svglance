@@ -141,30 +141,38 @@ struct FolderWatcherTests {
 
 @MainActor
 struct FolderStoreTests {
-    private func store() -> (UserDefaults, FolderStore) {
-        let defaults = UserDefaults(suiteName: "svglance-tests-\(UUID().uuidString)")!
-        return (defaults, FolderStore(defaults: defaults, sandboxed: false))
+    /// Runs with settings of its own, and removes them again.
+    private func withDefaults(_ test: (UserDefaults) throws -> Void) rethrows {
+        let name = NSTemporaryDirectory() + "svglance-tests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defer {
+            defaults.removePersistentDomain(forName: name)
+            try? FileManager.default.removeItem(atPath: name + ".plist")
+        }
+        try test(defaults)
     }
 
     @Test func remembersFolders() throws {
         let folder = try TemporaryFolder()
-        let (defaults, store) = store()
-        try store.add(folder.url)
-        let again = FolderStore(defaults: defaults, sandboxed: false)
-        #expect(again.folders.map(\.id) == [folder.url.path])
-        #expect(again.contains(folder.url.appendingPathComponent("a.svg")))
-        #expect(!again.contains(URL(fileURLWithPath: folder.url.path + "-other/a.svg")))
-        again.remove(again.folders[0])
-        #expect(FolderStore(defaults: defaults, sandboxed: false).folders.isEmpty)
+        try withDefaults { defaults in
+            try FolderStore(defaults: defaults, sandboxed: false).add(folder.url)
+            let again = FolderStore(defaults: defaults, sandboxed: false)
+            #expect(again.folders.map(\.id) == [folder.url.path])
+            #expect(again.contains(folder.url.appendingPathComponent("a.svg")))
+            #expect(!again.contains(URL(fileURLWithPath: folder.url.path + "-other/a.svg")))
+            again.remove(again.folders[0])
+            #expect(FolderStore(defaults: defaults, sandboxed: false).folders.isEmpty)
+        }
     }
 
     @Test func keepsAFolderThatIsNotThereRightNow() throws {
         var folder: TemporaryFolder? = try TemporaryFolder()
-        let (defaults, store) = store()
-        try store.add(folder!.url)
-        folder = nil
-        let again = FolderStore(defaults: defaults, sandboxed: false)
-        #expect(again.folders.count == 1)
-        #expect(again.folders.first?.isAvailable == false)
+        try withDefaults { defaults in
+            try FolderStore(defaults: defaults, sandboxed: false).add(folder!.url)
+            folder = nil
+            let again = FolderStore(defaults: defaults, sandboxed: false)
+            #expect(again.folders.count == 1)
+            #expect(again.folders.first?.isAvailable == false)
+        }
     }
 }

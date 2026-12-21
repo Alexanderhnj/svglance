@@ -24,6 +24,7 @@ xcodebuild archive \
   -scheme "$SCHEME" \
   -configuration Release \
   -archivePath "$ARCHIVE_PATH" \
+  -derivedDataPath "$BUILD_DIR/DerivedData" \
   "${SIGNING[@]}"
 
 APP_IN_ARCHIVE="$ARCHIVE_PATH/Products/Applications/SVGlance.app"
