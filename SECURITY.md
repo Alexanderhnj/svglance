@@ -1,21 +1,27 @@
-# Security Policy
+# Security
 
-## Supported Versions
+SVG files can come from anywhere, and SVGlance opens them, so security problems matter. If you find one, please report it
+privately with [a security advisory](https://github.com/Alexanderhnj/svglance/security/advisories/new), not in a public
+issue. It will be looked at as soon as possible.
 
-Security fixes are intended for the latest released version of SVGlance.
+Things worth reporting:
 
-## Reporting a Vulnerability
+- an SVG file that runs a script, loads a linked file or web address, or reads another file,
+- an SVG file that crashes or freezes the app or the Quick Look extensions,
+- a way to make SVGlance change files that are not SVGs, or folders you left out,
+- a way out of the helper's sandbox,
+- a way to make SVGlance install an update that did not come from this project,
+- a way to make SVGlance change the contents of an SVG file.
 
-Please do not file public issues for sensitive security reports.
+## How SVGlance protects you
 
-Until a dedicated security email is configured, contact the maintainer privately through the GitHub profile connected to the SVGlance repository. Include:
+- Every SVG that gets an icon is opened by a small helper in the macOS sandbox. It has no access to files or the internet. If
+  a file makes it crash or hang, the app carries on with the next one.
+- The app itself is not in a sandbox, because it could not look after your whole home folder from inside one. The viewer and
+  the preview for the Space key draw files there, when you open them yourself.
+- Releases are signed and checked by Apple. Updates also need the project's own signature.
+- SVGs are drawn by the renderer in macOS, not by a browser. `SVGSafetyTests` checks that it does not run scripts, load
+  linked files or expand outside entities.
+- Files over 50 MB are not opened.
 
-- a short summary of the issue
-- steps to reproduce
-- affected macOS version
-- affected SVGlance version
-- whether the issue involves a crafted SVG file, folder permission handling, or app distribution
-
-## Security Model
-
-SVGlance is sandboxed and uses user-approved folder access. SVG scripts are stripped before rendering in SVGlance-controlled previews. JavaScript is disabled for WebKit-based rendering where applicable.
+Only the latest release gets fixes.

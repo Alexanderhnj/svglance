@@ -1,0 +1,23 @@
+name: Something else is broken
+description: A crash, icons that are not updated, a folder that does not work, a setting that does nothing.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Where the files are (if it is about a folder)
+      placeholder: On this Mac, in iCloud Drive, Dropbox, an external disk...
+  - type: input
+    id: version
+    attributes:
+      label: SVGlance and macOS versions
+      description: SVGlance's version is under About SVGlance in the menu.
+      placeholder: SVGlance 0.2.0, macOS 26.1
+    validations:
+      required: true

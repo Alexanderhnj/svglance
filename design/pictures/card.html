@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The README header. -->
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5vw; padding: 0 7vw;
+         background: #1a1a1d; color: #fff; font: 1.55vw/1.45 -apple-system, sans-serif; }
+  .icon { width: 9vw; display: block; margin-bottom: 2.6vw; }
+  h1 { font-size: 5.2vw; line-height: 1; letter-spacing: -.025em; font-weight: 700; }
+  p { margin-top: 1.6vw; color: #b8b8bf; font-size: 1.95vw; }
+  .window { background: #fff; border-radius: 1.4vw; padding: 1.7vw 2vw; color: #1d1d1f; }
+  .window + .window { margin-top: 1.6vw; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+  .label { color: #6e6e73; font-size: 1.15vw; margin-bottom: 1.1vw; }
+  .file { text-align: center; font-size: 1.1vw; }
+  .tile { width: 7.6vw; height: 7.6vw; margin: 0 auto .6vw; border-radius: 1.2vw; display: grid; place-items: center; }
+  .tile svg { width: 72%; }
+  .before .tile { box-shadow: 0 0 0 1px #e6e6e9; }
+  .after .tile { background: conic-gradient(#3c3c43 25%, #46464d 0 50%, #3c3c43 0 75%, #46464d 0) 0 0 / 1.2vw 1.2vw; }
+</style>
+<div>
+  <img class="icon" src="../app-icon.svg">
+  <h1>SVGlance</h1>
+  <p>See every SVG in Finder.<br>Free and open source, for Mac.</p>
+</div>
+<div id="windows"></div>
+<script>
+  const files = {
+    "star.svg": '<path d="M32 6l8 18 20 2-15 13 4 19-17-10-17 10 4-19L4 26l20-2z" fill="#fff"/>',
+    "cloud.svg": '<path d="M18 48a12 12 0 0 1-1-24 16 16 0 0 1 31 2 11 11 0 0 1-1 22z" fill="#fff"/>',
+    "arrow.svg": '<path d="M10 32h40M36 16l16 16-16 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  };
+  document.querySelector("#windows").innerHTML = [["before", "Without SVGlance"], ["after", "With SVGlance"]].map(([kind, label]) =>
+    `<div class="window ${kind}"><div class="label">${label}</div><div class="row">${Object.entries(files).map(([name, shape]) =>
+      `<div class="file"><div class="tile"><svg viewBox="0 0 64 64">${shape}</svg></div>${name}</div>`).join("")}</div></div>`).join("");
+</script>

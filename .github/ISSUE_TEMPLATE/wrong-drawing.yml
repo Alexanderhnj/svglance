@@ -1,0 +1,25 @@
+name: An SVG looks wrong
+description: The icon or the viewer shows an SVG differently from a browser, or not at all.
+body:
+  - type: textarea
+    id: file
+    attributes:
+      label: The SVG
+      description: Drag the file in here (zipped if needed), or paste its code. Only share files you are allowed to share.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: A picture from a browser next to one from SVGlance helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SVGlance and macOS versions
+      description: SVGlance's version is under About SVGlance in the menu.
+      placeholder: SVGlance 0.2.0, macOS 26.1
+    validations:
+      required: true

@@ -2,9 +2,10 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-BUILD_DIR="${SVGLANCE_RELEASE_DIR:-/private/tmp/svglance-release}"
-APP_PATH="${1:-$BUILD_DIR/SVGlance.app}"
-DMG_PATH="${2:-$BUILD_DIR/SVGlance.dmg}"
+# package-dmg.sh <app> <dmg>. scripts/release.sh runs this.
+APP_PATH="$1"
+DMG_PATH="$2"
+BUILD_DIR="$(dirname "$APP_PATH")"
 STAGE_DIR="$BUILD_DIR/dmg-stage"
 RW_DMG_PATH="$BUILD_DIR/SVGlance-rw.dmg"
 MOUNT_DIR=""
@@ -12,7 +13,6 @@ BACKGROUND_PATH="$ROOT_DIR/release/dmg-background.png"
 
 if [[ ! -d "$APP_PATH" ]]; then
   echo "App not found: $APP_PATH" >&2
-  echo "Run ./scripts/build-release.sh first, or pass an app path." >&2
   exit 1
 fi
 
@@ -119,6 +119,3 @@ rm -f "$RW_DMG_PATH"
 
 echo "DMG ready:"
 echo "  $DMG_PATH"
-echo
-echo "Notarize before publishing:"
-echo "  ./scripts/notarize.sh \"$DMG_PATH\""

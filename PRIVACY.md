@@ -1,32 +1,24 @@
-# Privacy Policy
+# Privacy
 
-SVGlance is designed to work locally on your Mac.
+Your SVG files stay on your Mac. SVGlance has no account, no analytics and no crash reports.
 
-## Data Collection
+**Files.** When you turn it on, SVGlance looks through your home folder for files that end in `.svg`, gives them icons, and
+watches for new ones. It does not open other kinds of files. macOS asks before it can look in Desktop, Documents and
+Downloads, and you can leave out folders or only choose a few. Your choices are kept on your Mac.
 
-SVGlance does not collect analytics, telemetry, personal information, or usage data.
+**Keys.** If you turn on the Space key for Finder, macOS asks you to allow SVGlance under Accessibility. SVGlance then sees
+the keys you press while Finder is in front, and only reacts to Space, Command-Y and Escape. It does not see keys in other
+apps, and it never stores or sends any. It is off until you turn it on.
 
-## File Access
+**Internet.** Once a day SVGlance asks GitHub if there is a newer version, and downloads it if there is. GitHub sees your IP
+address, as any website does, and the name and version of SVGlance. Nothing else is sent. You can turn this off in Settings.
+Then SVGlance only asks when you choose "Check for Updates…".
 
-SVGlance can only scan folders that you approve through macOS permission prompts. Approved folder access is stored locally using macOS security-scoped bookmarks.
+SVG files can link to web addresses and other files. SVGlance never loads them.
 
-SVGlance uses approved folder access to:
+**Stopping.** Turn the icons off in Settings, and SVGlance stops looking. It can take its icons away at the same time.
 
-- find SVG files in approved folders
-- apply visible Finder icons to SVG files
-- watch approved folders for newly added or changed SVG files
-- let the built-in viewer move between SVG files in the same approved folder
+## Questions
 
-SVGlance does not upload SVG files or send file contents to any server.
-
-## Network Access
-
-SVGlance does not require network access for SVG rendering or Finder icon generation.
-
-## Removing Access
-
-You can remove approved folders from the SVGlance menu bar app. Use `Manage...` to remove individual folders or `Forget All Approved Folders` to reset all stored folder permissions.
-
-## Contact
-
-For privacy or security questions, open an issue on the project repository or use the security contact listed in [SECURITY.md](SECURITY.md).
+[Open an issue](https://github.com/Alexanderhnj/svglance/issues/new/choose). For something that should not be public, see
+[SECURITY.md](SECURITY.md).

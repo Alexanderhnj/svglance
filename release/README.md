@@ -1,96 +1,35 @@
-# SVGlance Release Checklist
+# Making a release
 
-This checklist is for the GitHub + DMG release flow.
+1. Set the version in `project.yml` and run `xcodegen`. The build number is the commit count, so there is nothing to change.
+2. Put the date on the version in `CHANGELOG.md`. That text is also shown on GitHub and in the update window.
+3. Merge that to `main`.
+4. Make the release on a Mac or on GitHub, as described below. Both end with a **draft** release.
+5. Download the DMG from the draft, try it, and publish. Only then do the download link, Homebrew and automatic updates find
+   it.
 
-## One-Time Manual Setup
-
-1. Enroll in the Apple Developer Program if you want a normal public macOS install experience.
-2. In Xcode, create or download a `Developer ID Application` certificate.
-3. Configure notarization credentials:
-   - preferred: `xcrun notarytool store-credentials`
-   - alternative: environment variables used by `scripts/notarize.sh`
-4. Create the public GitHub repository.
-5. Confirm the app, docs, and website links point to `https://github.com/Alexanderhnj/svglance`.
-
-Without Developer ID signing and notarization, users can still download the app, but macOS Gatekeeper may block or warn heavily on launch.
-
-## Build
+## On a Mac
 
 ```sh
-./scripts/build-release.sh
+NOTARY_PROFILE=<name> scripts/release.sh
+gh release create v0.2.0 dist/SVGlance.dmg dist/appcast.xml dist/SHA256SUMS.txt --draft --title "SVGlance 0.2.0"
 ```
 
-Expected output:
+It needs a "Developer ID Application" certificate in the keychain, a login for Apple's check saved with
+`xcrun notarytool store-credentials <name>`, and the update key (see below). `SIGN=0 scripts/release.sh` makes a build for
+your own Mac without any of that.
 
-- `/private/tmp/svglance-release/SVGlance.xcarchive`
-- `/private/tmp/svglance-release/SVGlance.app`
+The layout of the DMG window is set through Finder. Where that is not possible, as on GitHub without a screen, the DMG works
+but has a plain window.
 
-To use a different release output folder:
+## On GitHub
 
-```sh
-SVGLANCE_RELEASE_DIR="/path/to/release-folder" ./scripts/build-release.sh
-```
+Push a tag with the same version, for example `v0.2.0`. The release workflow does the rest. It needs six repository secrets,
+listed at the top of [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 
-## Package DMG
+## The update key
 
-```sh
-./scripts/package-dmg.sh
-```
+Installed copies only accept updates signed with this key. It is in the maintainer's login keychain, under "Private key for
+signing Sparkle updates" with the account `svglance`. The public half is in `project.yml`.
 
-Expected output:
-
-- `/private/tmp/svglance-release/SVGlance.dmg`
-
-The package script uses `release/dmg-background.png` for a branded drag-to-Applications window when Finder automation is available. To force a plain DMG, run:
-
-```sh
-SVGLANCE_SKIP_DMG_STYLING=1 ./scripts/package-dmg.sh
-```
-
-## Notarize
-
-Using a stored notarytool profile:
-
-```sh
-NOTARYTOOL_PROFILE="SVGlance Notary" ./scripts/notarize.sh
-```
-
-Using Apple ID credentials:
-
-```sh
-APPLE_ID="you@example.com" TEAM_ID="TEAMID1234" APP_SPECIFIC_PASSWORD="xxxx-xxxx-xxxx-xxxx" ./scripts/notarize.sh
-```
-
-## Verify
-
-```sh
-./scripts/verify-release.sh
-```
-
-For a fully public release, the verification should pass signing checks and Gatekeeper checks after notarization and stapling.
-
-## GitHub Release
-
-1. Update `CHANGELOG.md` date for `1.0.0`.
-2. Commit and tag:
-
-```sh
-git tag v1.0.0
-```
-
-3. Create a GitHub release named `SVGlance 1.0.0`.
-4. Upload `/private/tmp/svglance-release/SVGlance.dmg`.
-5. Include the SHA-256 checksum:
-
-```sh
-shasum -a 256 /private/tmp/svglance-release/SVGlance.dmg
-```
-
-## Homebrew Later
-
-After the GitHub release exists, create a cask with:
-
-- app name: `SVGlance`
-- bundle ID: `com.svglance.app`
-- URL: GitHub release DMG URL
-- SHA-256: checksum from the uploaded DMG
+**Keep a copy somewhere safe.** Without it, installed copies can never update again. `generate_keys`, which comes with
+Sparkle, saves it to a file: `generate_keys --account svglance -x <file>`.

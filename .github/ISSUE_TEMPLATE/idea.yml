@@ -1,0 +1,10 @@
+name: Idea
+description: Something SVGlance could do, or do better.
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would like, and when it would help you.
+    validations:
+      required: true
