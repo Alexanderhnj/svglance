@@ -2,9 +2,10 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-BUILD_DIR="${SVGLANCE_RELEASE_DIR:-/private/tmp/svglance-release}"
-APP_PATH="${1:-$BUILD_DIR/SVGlance.app}"
-DMG_PATH="${2:-$BUILD_DIR/SVGlance.dmg}"
+# package-dmg.sh <app> <dmg>. scripts/release.sh runs this.
+APP_PATH="$1"
+DMG_PATH="$2"
+BUILD_DIR="$(dirname "$APP_PATH")"
 STAGE_DIR="$BUILD_DIR/dmg-stage"
 RW_DMG_PATH="$BUILD_DIR/SVGlance-rw.dmg"
 MOUNT_DIR=""
@@ -12,7 +13,6 @@ BACKGROUND_PATH="$ROOT_DIR/release/dmg-background.png"
 
 if [[ ! -d "$APP_PATH" ]]; then
   echo "App not found: $APP_PATH" >&2
-  echo "Run ./scripts/build-release.sh first, or pass an app path." >&2
   exit 1
 fi
 
@@ -21,7 +21,6 @@ mkdir -p "$STAGE_DIR"
 
 ditto "$APP_PATH" "$STAGE_DIR/SVGlance.app"
 ln -s /Applications "$STAGE_DIR/Applications"
-
 
 rm -f "$DMG_PATH" "$RW_DMG_PATH"
 
@@ -117,10 +116,6 @@ hdiutil convert "$RW_DMG_PATH" \
   -o "$DMG_PATH" >/dev/null
 
 rm -f "$RW_DMG_PATH"
-if [[ -n "${SVGLANCE_SIGNING_IDENTITY:-}" ]]; then codesign --sign "$SVGLANCE_SIGNING_IDENTITY" --timestamp "$DMG_PATH"; fi
 
 echo "DMG ready:"
 echo "  $DMG_PATH"
-echo
-echo "Notarize before publishing:"
-echo "  ./scripts/notarize.sh \"$DMG_PATH\""

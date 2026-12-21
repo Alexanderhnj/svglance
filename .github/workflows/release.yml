@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag like v0.2.0 to build a signed, notarized SVGlance and put it in a draft GitHub Release. Review the draft
-# and publish it: only then do the download link and the update check find it. See release/README.md.
+# and publish it: only then do the download link, Homebrew and automatic updates find it. See release/README.md.
 #
 # Repository secrets it needs:
 #   DEVELOPER_ID_P12           the "Developer ID Application" certificate and key, exported as .p12, base64
@@ -9,6 +9,7 @@ name: Release
 #   NOTARY_KEY_P8              an App Store Connect API key (.p8) with the Developer role, base64
 #   NOTARY_KEY_ID              that key's ID
 #   NOTARY_ISSUER_ID           the issuer ID shown above the keys in App Store Connect
+#   SPARKLE_PRIVATE_KEY        the key that signs updates, from Sparkle's `generate_keys --account svglance -x <file>`
 on:
   push:
     tags: ["v*"]
@@ -27,11 +28,11 @@ jobs:
     timeout-minutes: 60
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      SVGLANCE_RELEASE_DIR: ${{ github.workspace }}/dist
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0 # the build number is the commit count
 
       - name: Check that the tag matches the version
         run: |
@@ -60,14 +61,11 @@ jobs:
           NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
           NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
           NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
-          SVGLANCE_SIGNING_IDENTITY: Developer ID Application
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
           export NOTARY_KEY_PATH="$RUNNER_TEMP/notary.p8"
           echo "$NOTARY_KEY_P8" | base64 --decode > "$NOTARY_KEY_PATH"
-          scripts/build-release.sh
-          scripts/package-dmg.sh
-          scripts/notarize.sh
-          scripts/verify-release.sh
+          scripts/release.sh
           rm -f "$NOTARY_KEY_PATH"
 
       - name: Create the draft release
@@ -76,8 +74,7 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           awk -v heading="## $VERSION" 'index($0, "## ") == 1 { on = index($0, heading) == 1; next } on' CHANGELOG.md > notes.md
-          (cd dist && shasum -a 256 SVGlance.dmg > SHA256SUMS.txt)
-          gh release create "$TAG" dist/SVGlance.dmg dist/SHA256SUMS.txt --draft --title "SVGlance $VERSION" --notes-file notes.md --verify-tag
+          gh release create "$TAG" dist/SVGlance.dmg dist/appcast.xml dist/SHA256SUMS.txt --draft --title "SVGlance $VERSION" --notes-file notes.md --verify-tag
 
       - name: Remove the signing keychain
         if: always()
