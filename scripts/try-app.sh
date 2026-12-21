@@ -48,4 +48,7 @@ if [[ "${PICTURES:-1}" == 1 ]]; then
   done
   open -a "$APP" "$HOME_DIR/Desktop/white.svg"; sleep 4
   screencapture -x "$OUT/viewer.png" || true
+  # Which Quick Look macOS uses for SVGs: Apple's on white, or the extension in the app.
+  (qlmanage -p "$HOME_DIR/Desktop/white.svg" >/dev/null 2>&1 & sleep 5; screencapture -x "$OUT/quick-look.png" || true; pkill qlmanage || true)
+  pgrep -fl SVGlanceQuickLook || echo "macOS did not use the Quick Look extension"
 fi

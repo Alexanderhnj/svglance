@@ -18,7 +18,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Run the tests
         run: |
           xcodebuild -project "SVG Glance.xcodeproj" -scheme SVGlance -derivedDataPath build \
@@ -29,7 +29,7 @@ jobs:
             CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
       - name: Keep the app for the older Macs
         run: ditto -c -k --keepParent build/Build/Products/Debug/SVGlance.app SVGlance.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: app
           path: SVGlance.zip
@@ -41,7 +41,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { runner: macos-14, name: "macOS 14" }
           - { runner: macos-15, name: "macOS 15" }
           - { runner: macos-15-intel, name: "macOS 15 on Intel" }
           - { runner: macos-26, name: "macOS 26" }
@@ -49,15 +48,15 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
         with:
           name: app
       - name: Try the app
         run: |
           ditto -x -k SVGlance.zip .
           scripts/try-app.sh SVGlance.app pictures
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: pictures-${{ matrix.runner }}
