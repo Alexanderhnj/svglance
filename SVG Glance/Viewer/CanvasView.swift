@@ -172,8 +172,6 @@ final class CanvasView: NSView {
         picture.frame = CGRect(
             x: frame.minX + picturedPart.minX * frame.width, y: frame.minY + picturedPart.minY * frame.height,
             width: picturedPart.width * frame.width, height: picturedPart.height * frame.height)
-        // Past 8x, individual pixels of embedded pictures matter more than smoothness.
-        picture.magnificationFilter = geometry.scale > 8 ? .nearest : .linear
     }
 
     // MARK: Mouse, trackpad and keys
@@ -245,9 +243,9 @@ private actor CanvasRenderer {
         guard !Task.isCancelled else { return nil }
         let frame = geometry.frame
         // Only what is in view is drawn, so a deep zoom costs no more memory than the window itself.
-        let visible = frame.intersection(geometry.canvas)
+        let visible = geometry.visible(screenScale: screenScale)
         guard !visible.isEmpty else { return nil }
-        let wide = Int((visible.width * screenScale).rounded(.up)), high = Int((visible.height * screenScale).rounded(.up))
+        let wide = Int((visible.width * screenScale).rounded()), high = Int((visible.height * screenScale).rounded())
 
         let size = CGSize(width: geometry.artwork.width * geometry.scale, height: geometry.artwork.height * geometry.scale)
         let unturned = CGRect(
@@ -256,7 +254,7 @@ private actor CanvasRenderer {
         guard let image = artwork.bitmap(pixelsWide: wide, pixelsHigh: high, frame: unturned, quarterTurns: geometry.quarterTurns)
         else { return nil }
         // Settle the tone here, so the main thread never has to draw a large file for it.
-        if visible == frame { artwork.learnTone(from: image) } else { _ = artwork.tone }
+        if visible.contains(frame) { artwork.learnTone(from: image) } else { _ = artwork.tone }
         return Result(image: image, part: CGRect(
             x: (visible.minX - frame.minX) / frame.width, y: (visible.minY - frame.minY) / frame.height,
             width: visible.width / frame.width, height: visible.height / frame.height))

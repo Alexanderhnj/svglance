@@ -48,6 +48,22 @@ struct CanvasGeometryTests {
         #expect(abs(before.x - after.x) < 0.0001 && abs(before.y - after.y) < 0.0001)
     }
 
+    @Test(arguments: [1.0, 2.0]) func theDrawingSitsOnWholePixels(screenScale: CGFloat) {
+        for width in stride(from: 401.0, to: 900, by: 37) {
+            var geometry = geometry(CGSize(width: 24, height: 24))
+            geometry.canvas.size.width = width
+            geometry.clear.size.width = width
+            for zoom in [nil, 3.7, 41.3] as [CGFloat?] {
+                if let zoom { geometry.zoom(to: zoom, around: CGPoint(x: 123, y: 217)) }
+                let visible = geometry.visible(screenScale: screenScale)
+                for edge in [visible.minX, visible.minY, visible.maxX, visible.maxY] {
+                    #expect((edge * screenScale).rounded() == edge * screenScale)
+                }
+                #expect(visible.contains(geometry.frame.intersection(geometry.canvas)))
+            }
+        }
+    }
+
     @Test func theDrawingCannotBeLost() {
         var geometry = geometry()
         geometry.zoom(to: 1)

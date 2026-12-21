@@ -33,6 +33,15 @@ struct CanvasGeometry: Equatable {
             width: size.width, height: size.height)
     }
 
+    /// The part of the artwork that is in view, widened to whole pixels. A drawing that sat between two pixels
+    /// would be stretched a little to fit, which makes its edges rough.
+    func visible(screenScale: CGFloat) -> CGRect {
+        let part = frame.intersection(canvas)
+        guard !part.isEmpty else { return .zero }
+        let pixels = part.applying(CGAffineTransform(scaleX: screenScale, y: screenScale)).integral
+        return pixels.applying(CGAffineTransform(scaleX: 1 / screenScale, y: 1 / screenScale))
+    }
+
     mutating func fit() {
         fixedScale = nil
         offset = .zero
