@@ -140,6 +140,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.isRestorable = false
+            // SwiftUI only finds its size now. Without this the window would grow after it was centred.
+            window.layoutIfNeeded()
+            if let content = window.contentView { window.setContentSize(content.fittingSize) }
             window.center()
             windows[id] = window
         }

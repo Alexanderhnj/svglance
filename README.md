@@ -26,6 +26,10 @@ themselves.
 |---|---|
 | ![White SVG files look like blank squares in Finder.](docs/images/finder-plain.png) | ![The same files with SVGlance icons. White drawings are on dark tiles.](docs/images/finder-new.png) |
 
+| Quick Look without SVGlance | Quick Look with SVGlance |
+|---|---|
+| ![A white star in Quick Look. The window is empty.](docs/images/quick-look-before.png) | ![The same star on a dark background, easy to see.](docs/images/quick-look-after.png) |
+
 ## What it does
 
 - **Icons you can see, everywhere.** Light drawings get a dark tile, dark drawings a light one. One switch covers your

@@ -8,6 +8,9 @@ struct WelcomeView: View {
     @State private var opensSVGs = false
     @State private var usesSpaceKey = false
 
+    /// macOS can still show blue the first time a new app opens. A colour picked in System Settings always wins.
+    private let accent = UserDefaults.standard.object(forKey: "AppleAccentColor") == nil ? Color("AccentColor") : nil
+
     var body: some View {
         VStack(spacing: 14) {
             Image(nsImage: NSApp.applicationIconImage)
@@ -35,10 +38,12 @@ struct WelcomeView: View {
                     .help("macOS asks you to allow SVGlance under Accessibility")
                 if !DefaultViewer.isSVGlance { Toggle("Open SVG files with SVGlance", isOn: $opensSVGs) }
             }
+            .tint(accent)
             HStack(spacing: 10) {
                 Button("Choose Folders Instead…") { finish(then: choose) }
                 Button("Turn On") { finish(then: turnOn) }
                     .keyboardShortcut(.defaultAction)
+                    .tint(accent)
             }
             .controlSize(.large)
             .padding(.top, 6)
