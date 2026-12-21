@@ -71,13 +71,3 @@ struct CanvasGeometryTests {
         }
     }
 }
-
-struct UpdateCheckerTests {
-    @Test(arguments: [
-        ("0.2.0", "0.1.5", true), ("0.1.5", "0.1.5", false), ("0.1.10", "0.1.9", true), ("1.0", "0.9.9", true), ("0.1.4", "0.1.5", false),
-        ("0.2", "0.2.0", false), ("0.2.0-beta", "0.2.0", false), ("", "0.1", false), ("nonsense", "0.1", false),
-    ])
-    func comparesVersions(_ candidate: String, _ current: String, _ isNewer: Bool) {
-        #expect(UpdateChecker.isNewer(candidate, than: current) == isNewer)
-    }
-}

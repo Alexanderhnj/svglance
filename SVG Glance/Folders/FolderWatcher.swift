@@ -11,7 +11,7 @@ final class FolderWatcher {
     }
 
     /// `onChange` gets the changed files, or folders that need a full look. It is called on a background queue.
-    init?(_ folder: URL, latency: TimeInterval = 1, onChange: @escaping @Sendable ([URL]) -> Void) {
+    init?(_ folder: URL, ignoring: [String] = [], latency: TimeInterval = 1, onChange: @escaping @Sendable ([URL]) -> Void) {
         let handler = Handler(onChange)
         var context = FSEventStreamContext()
         context.info = Unmanaged.passUnretained(handler).toOpaque()
@@ -28,6 +28,7 @@ final class FolderWatcher {
             nil, callback, &context, [folder.path] as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow), latency,
             FSEventStreamCreateFlags(kFSEventStreamCreateFlagFileEvents | kFSEventStreamCreateFlagUseCFTypes))
         else { return nil }
+        if !ignoring.isEmpty { FSEventStreamSetExclusionPaths(stream, ignoring as CFArray) }
         FSEventStreamSetDispatchQueue(stream, DispatchQueue(label: "com.svglance.watcher", qos: .utility))
         guard FSEventStreamStart(stream) else {
             FSEventStreamInvalidate(stream)

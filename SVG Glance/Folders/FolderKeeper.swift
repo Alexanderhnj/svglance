@@ -1,7 +1,7 @@
 import AppKit
 import Combine
 
-/// Ties the chosen folders, their watchers and the icon updates together, and says what is going on.
+/// Ties the places, their watchers and the icon updates together, and says what is going on.
 @MainActor
 final class FolderKeeper: ObservableObject {
     enum Status: Equatable {
@@ -10,109 +10,168 @@ final class FolderKeeper: ObservableObject {
         case removing
     }
 
-    @Published private(set) var folders: [FolderStore.Folder] = []
-    @Published private(set) var counts: [String: Int] = [:]
+    @Published private(set) var coversHome = false
+    @Published private(set) var folders: [Places.Folder] = []
+    @Published private(set) var leftOut: [Places.Folder] = []
+    /// How many SVGs there are in all places together.
+    @Published private(set) var count: Int?
+    /// Names of the folders macOS keeps SVGlance out of.
+    @Published private(set) var blocked: [String] = []
     @Published private(set) var status = Status.idle
     @Published private(set) var note: String?
 
-    private let store: FolderStore
-    private let updater = IconUpdater()
+    private let places: Places
+    private let updater: IconUpdater
+    private var scope = Scope(roots: [])
     private var watchers: [String: FolderWatcher] = [:]
-    private var pending: [(items: [URL], folder: String?)] = []
+    private var pending: [URL] = []
+    private var wantsFullLook = false
     private var work: Task<Void, Never>?
 
-    init(store: FolderStore = FolderStore()) {
-        self.store = store
-        folders = store.folders
+    init(places: Places = Places(), updater: IconUpdater = IconUpdater()) {
+        self.places = places
+        self.updater = updater
+        coversHome = places.coversHome
+        folders = places.folders
+        leftOut = places.leftOut
     }
+
+    var isActive: Bool { coversHome || !folders.isEmpty }
 
     /// Starts watching, and catches up on files that changed while SVGlance was not running.
     func start() {
         refresh()
-        for folder in folders where folder.isAvailable { enqueue([folder.url], folder: folder.id) }
         for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(disksChanged), name: name, object: nil)
         }
     }
 
     @objc private func disksChanged() {
-        let before = Set(folders.filter(\.isAvailable).map(\.id))
-        store.reload()
-        refresh()
-        for folder in folders where folder.isAvailable && !before.contains(folder.id) { enqueue([folder.url], folder: folder.id) }
+        if places.scope != scope { refresh() } else { folders = places.folders }
     }
 
+    // MARK: Changes from the user
+
+    func coverHome() {
+        places.coversHome = true
+        refresh()
+    }
+
+    func stopCoveringHome(removingIcons: Bool) {
+        let home = scope.home
+        let roots = scope.roots.filter { ($0 + "/").hasPrefix(home + "/") }
+        let old = Scope(roots: roots, leftOut: scope.leftOut, home: home)
+        places.coversHome = false
+        stop(roots, scope: old, removingIcons: removingIcons)
+    }
 
     func add(_ urls: [URL]) {
-        for url in urls {
-            do {
-                try store.add(url)
-                enqueue([url], folder: url.standardizedFileURL.path)
-            } catch {
-                note = "macOS did not give access to \(url.lastPathComponent)"
-            }
-        }
+        let paths = urls.map(\.standardizedFileURL.path)
+        places.leftOut.removeAll { paths.contains($0.id) }
+        places.folders += paths.map(Places.Folder.init)
         refresh()
     }
 
-    func updateIcons(in folder: FolderStore.Folder) {
-        enqueue([folder.url], folder: folder.id)
+    func remove(_ folder: Places.Folder, removingIcons: Bool) {
+        places.folders.removeAll { $0 == folder }
+        let path = Places.realPath(folder.id)
+        stop([path], scope: Scope(roots: [path], home: scope.home), removingIcons: removingIcons)
     }
 
-    /// Counts the SVGs again, for Settings. New files are not added up while nobody is looking.
+    /// Keeps SVGlance out of a folder, and takes its icons away.
+    func leaveOut(_ urls: [URL]) {
+        let paths = urls.map(\.standardizedFileURL.path)
+        places.folders.removeAll { paths.contains($0.id) }
+        places.leftOut += paths.map(Places.Folder.init)
+        let real = paths.map(Places.realPath)
+        stop(real, scope: Scope(roots: real, home: scope.home), removingIcons: true)
+    }
+
+    func includeAgain(_ folder: Places.Folder) {
+        places.leftOut.removeAll { $0 == folder }
+        refresh()
+    }
+
+    /// Looks at everything once more, for example after macOS gave access to a folder.
+    func lookAgain() { refresh() }
+
     func recount() async {
-        for folder in folders where folder.isAvailable {
-            let url = folder.url
-            let files = await Task.detached(priority: .userInitiated) { IconUpdater.svgFiles(in: url).files.count }.value
-            if folders.contains(folder) { counts[folder.id] = files }
-        }
+        let scope = scope
+        let count = await updater.count(in: scope)
+        if scope == self.scope { self.count = count }
     }
 
-    /// Stops watching, and takes the icons away first if asked. The access is needed until that is done.
-    func remove(_ folder: FolderStore.Folder, removingIcons: Bool) {
-        watchers[folder.id] = nil
-        pending.removeAll { $0.folder == folder.id }
+    // MARK: Work
+
+    /// Whatever was under way stops first, so nothing puts an icon back after it was removed.
+    private func stop(_ roots: [String], scope: Scope, removingIcons: Bool) {
+        watchers = [:]
+        pending = []
+        wantsFullLook = false
+        self.scope = Scope(roots: [])
+        publish()
         let current = work
+        current?.cancel()
         if removingIcons { status = .removing }
         Task {
-            if status == .removing || work != nil { current?.cancel(); await current?.value }
-            if removingIcons { _ = await updater.removeIcons(in: [folder.url]) }
-            store.remove(folder)
-            counts[folder.id] = nil
-            if status == .removing { status = .idle }
-            refresh()
+            await current?.value
+            if removingIcons {
+                _ = await updater.removeIcons(in: roots.map { URL(fileURLWithPath: $0) }, scope: scope)
+                status = .idle
+            }
             // Anything that was cut short gets another look. Icons that are right are skipped quickly.
-            for other in folders where other.isAvailable { enqueue([other.url], folder: other.id) }
+            refresh()
         }
+    }
+
+    private func publish() {
+        coversHome = places.coversHome
+        folders = places.folders
+        leftOut = places.leftOut
     }
 
     private func refresh() {
-        folders = store.folders
-        for id in watchers.keys where !folders.contains(where: { $0.id == id && $0.isAvailable }) { watchers[id] = nil }
-        for folder in folders where folder.isAvailable && watchers[folder.id] == nil {
-            watchers[folder.id] = FolderWatcher(folder.url) { [weak self] changed in
-                Task { @MainActor in self?.enqueue(changed, folder: nil) }
-            }
-        }
+        publish()
+        scope = places.scope
+        let scope = scope
+        watchers = Dictionary(uniqueKeysWithValues: scope.roots.compactMap { root in
+            // Library changes all the time and is not ours, so macOS need not even mention it.
+            let ignoring = root == scope.home ? [root + "/Library"] : []
+            return FolderWatcher(URL(fileURLWithPath: root), ignoring: ignoring) { [weak self] changed in
+                let changed = changed.filter { scope.covers($0.path) }
+                if !changed.isEmpty { Task { @MainActor in self?.enqueue(changed) } }
+            }.map { (root, $0) }
+        })
+        wantsFullLook = isActive
+        if !isActive { (count, note, blocked) = (nil, nil, []) }
+        run()
     }
 
-    private func enqueue(_ items: [URL], folder: String?) {
-        if let folder, pending.contains(where: { $0.folder == folder }) { return }
-        pending.append((items, folder))
-        guard work == nil else { return }
-        work = Task {
-            while !pending.isEmpty, !Task.isCancelled {
-                let next = pending.removeFirst()
-                let summary = await updater.update(next.items) { summary in
-                    Task { @MainActor in if self.work != nil { self.status = .working(done: summary.updated) } }
+    private func enqueue(_ items: [URL]) {
+        pending += items
+        run()
+    }
+
+    private func run() {
+        guard work == nil, status != .removing, wantsFullLook || !pending.isEmpty else { return }
+        work = Task(priority: .utility) {
+            while !Task.isCancelled, wantsFullLook || !pending.isEmpty {
+                let isFull = wantsFullLook, scope = scope
+                let items = isFull ? scope.roots.map { URL(fileURLWithPath: $0) } : pending
+                pending = []
+                wantsFullLook = false
+                if isFull { blocked = coversHome ? await updater.blockedFolders(in: places.home).map { FileManager.default.displayName(atPath: $0) } : [] }
+                let summary = await updater.update(items, in: scope) { summary in
+                    Task { @MainActor in if self.work != nil, self.status != .removing { self.status = .working(done: summary.updated) } }
                 }
-                if let folder = next.folder, !Task.isCancelled { counts[folder] = summary.found }
-                if summary.hitLimit { note = "One folder is very large, so some files were skipped" }
-                else if summary.failed > 0 { note = summary.failed == 1 ? "1 file could not get an icon" : "\(summary.failed) files could not get an icon" }
-                else if next.folder != nil { note = nil }
+                if Task.isCancelled { break }
+                if isFull { count = summary.found }
+                if summary.failed > 0 { note = summary.failed == 1 ? "1 file could not get an icon" : "\(summary.failed) files could not get an icon" }
+                else if isFull { note = summary.hitLimit ? "Some files were skipped, because there are so many" : nil }
             }
             work = nil
             if status != .removing { status = .idle }
+            run()
         }
     }
 
@@ -124,10 +183,8 @@ final class FolderKeeper: ObservableObject {
         case .idle: break
         }
         if let note { return note }
-        switch folders.count {
-        case 0: return "No folders yet"
-        case 1: return "\(folders[0].name) is up to date"
-        default: return "\(folders.count) folders up to date"
-        }
+        if !isActive { return "Finder icons are off" }
+        if !blocked.isEmpty { return "No access to \(blocked.formatted(.list(type: .and)))" }
+        return "All SVGs are up to date"
     }
 }

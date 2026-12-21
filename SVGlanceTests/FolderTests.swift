@@ -2,6 +2,11 @@ import AppKit
 import CoreServices
 import Testing
 
+/// Draws in the test itself. The app uses its helper.
+private let drawHere: IconUpdater.Draw = { drawing in
+    (try? SVGArtwork(data: drawing)).flatMap(IconFile.data).map(IconHelper.Answer.icon) ?? .notDrawable
+}
+
 struct FinderIconTests {
     private func hasIcon(_ url: URL) -> Bool {
         var info = [UInt8](repeating: 0, count: 32)
@@ -16,72 +21,72 @@ struct FinderIconTests {
         return image
     }
 
-    @Test func givesAnIconOnceAndLeavesTheDrawingAlone() throws {
+    @Test func givesAnIconOnceAndLeavesTheDrawingAlone() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
-        #expect(FinderIcon.update(file) == .updated)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .updated)
         #expect(hasIcon(file))
         #expect(try String(contentsOf: file, encoding: .utf8) == Drawing.whiteStar)
-        #expect(FinderIcon.update(file) == .upToDate)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .upToDate)
     }
 
-    @Test func keepsTheModifiedDate() throws {
+    @Test func keepsTheModifiedDate() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
         let date = Date(timeIntervalSince1970: 1_600_000_000)
         func modified() throws -> Date? { try FileManager.default.attributesOfItem(atPath: file.path)[.modificationDate] as? Date }
         try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: file.path)
-        #expect(FinderIcon.update(file) == .updated)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .updated)
         #expect(try modified() == date)
-        #expect(FinderIcon.update(file) == .upToDate)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .upToDate)
         #expect(FinderIcon.remove(file))
         #expect(try modified() == date)
     }
 
-    @Test func noticesAnEditOfTheSameLength() throws {
+    @Test func noticesAnEditOfTheSameLength() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
-        _ = FinderIcon.update(file)
+        _ = await FinderIcon.update(file, draw: drawHere)
         let handle = try FileHandle(forWritingTo: file)
         try handle.write(contentsOf: Data(Drawing.whiteStar.replacingOccurrences(of: "white", with: "green").utf8))
         try handle.close()
-        #expect(FinderIcon.update(file) == .updated)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .updated)
     }
 
-    @Test func drawsAgainAfterAChange() throws {
+    @Test func drawsAgainAfterAChange() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
-        _ = FinderIcon.update(file)
+        _ = await FinderIcon.update(file, draw: drawHere)
         let handle = try FileHandle(forWritingTo: file)
         try handle.truncate(atOffset: 0)
         try handle.write(contentsOf: Data(Drawing.blackSquare.utf8))
         try handle.close()
-        #expect(FinderIcon.update(file) == .updated)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .updated)
     }
 
-    @Test func leavesIconsTheUserPicked() throws {
+    @Test func leavesIconsTheUserPicked() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
         let own = picture(256) { NSColor.systemPink.setFill(); $0.fill() }
         #expect(NSWorkspace.shared.setIcon(own, forFile: file.path))
-        #expect(FinderIcon.update(file) == .skipped)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .skipped)
         #expect(!FinderIcon.remove(file))
         #expect(hasIcon(file))
     }
 
-    @Test func removesOnlyItsOwnIcons() throws {
+    @Test func removesOnlyItsOwnIcons() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
         #expect(!FinderIcon.remove(file))
-        _ = FinderIcon.update(file)
+        _ = await FinderIcon.update(file, draw: drawHere)
         #expect(FinderIcon.remove(file))
         #expect(!hasIcon(file))
         #expect(getxattr(file.path, XATTR_RESOURCEFORK_NAME, nil, 0, 0, 0) == -1, "nothing is left behind")
         #expect(try String(contentsOf: file, encoding: .utf8) == Drawing.whiteStar)
-        #expect(FinderIcon.update(file) == .updated)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .updated)
     }
 
-    @Test func replacesIconsFromEarlierVersions() throws {
+    @Test func replacesIconsFromEarlierVersions() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
         // The checkerboard that versions up to 0.1.5 drew: two greys, no rounded corners, no mark.
@@ -96,48 +101,122 @@ struct FinderIconTests {
         }
         #expect(NSWorkspace.shared.setIcon(old, forFile: file.path))
         #expect(FinderIcon.isOldSVGlanceIcon(file))
-        #expect(FinderIcon.update(file) == .updated)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .updated)
         #expect(!FinderIcon.isOldSVGlanceIcon(file))
     }
 
-    @Test func aBrokenFileKeepsTheNormalIcon() throws {
+    @Test func macOSReadsTheIcon() async throws {
         let folder = try TemporaryFolder()
         let file = try folder.write("star.svg")
-        _ = FinderIcon.update(file)
-        try Data("<svg".utf8).write(to: file)
-        #expect(FinderIcon.update(file) == .skipped)
+        _ = await FinderIcon.update(file, draw: drawHere)
+        let icon = NSWorkspace.shared.icon(forFile: file.path)
+        for size in [16.0, 32, 128, 256] {
+            var place = CGRect(x: 0, y: 0, width: size, height: size)
+            let image = try #require(icon.cgImage(forProposedRect: &place, context: nil, hints: nil))
+            #expect(pixel(image, x: 0.5, y: 0.5).red > 230, "the star at \(size) points")
+            #expect(pixel(image, x: 0.5, y: 0.9).red < 110, "the tile at \(size) points")
+        }
+        let space = getxattr(file.path, XATTR_RESOURCEFORK_NAME, nil, 0, 0, 0)
+        #expect(space > 0 && space < 40_000)
+    }
+
+    @Test func leavesLockedFilesAlone() async throws {
+        let folder = try TemporaryFolder()
+        let file = try folder.write("star.svg")
+        try FileManager.default.setAttributes([.posixPermissions: 0o444], ofItemAtPath: file.path)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .skipped)
         #expect(!hasIcon(file))
     }
 
-    @Test func doesNotFollowLinks() throws {
+    @Test func aBrokenFileKeepsTheNormalIcon() async throws {
+        let folder = try TemporaryFolder()
+        let file = try folder.write("star.svg")
+        _ = await FinderIcon.update(file, draw: drawHere)
+        try Data("<svg".utf8).write(to: file)
+        #expect(await FinderIcon.update(file, draw: drawHere) == .skipped)
+        #expect(!hasIcon(file))
+    }
+
+    @Test func doesNotFollowLinks() async throws {
         let folder = try TemporaryFolder()
         let target = try folder.write("elsewhere/real.svg")
         let link = folder.url.appendingPathComponent("link.svg")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
-        #expect(FinderIcon.update(link) == .failed)
+        #expect(await FinderIcon.update(link, draw: drawHere) == .failed)
         #expect(!hasIcon(target))
     }
 }
 
-struct IconUpdaterTests {
-    @Test func findsTheRightFiles() async throws {
+struct ScopeTests {
+    @Test func findsTheRightFiles() throws {
         let folder = try TemporaryFolder()
-        for name in ["a.svg", "B.SVG", "sub/deep/c.svg", "note.txt", ".hidden/d.svg", "node_modules/pkg/e.svg", "App.app/Contents/f.svg"] {
-            try folder.write(name)
-        }
+        let names = [
+            "a.svg", "B.SVG", "sub/deep/c.svg", "v1.2/d.svg", "note.txt", ".hidden/e.svg", "node_modules/pkg/f.svg",
+            "App.app/Contents/g.svg", "Library/h.svg", "private/i.svg",
+        ]
+        for name in names { try folder.write(name) }
         try FileManager.default.createDirectory(at: folder.url.appendingPathComponent("folder.svg"), withIntermediateDirectories: true)
-        let names = IconUpdater.svgFiles(in: folder.url).files.map(\.lastPathComponent).sorted()
-        #expect(names == ["B.SVG", "a.svg", "c.svg"])
-        #expect(IconUpdater.svgFiles(in: folder.url, entryLimit: 2).hitLimit)
+        let scope = Scope(roots: [folder.url.path], leftOut: [folder.url.path + "/private"], home: folder.url.path)
+        let expected = ["B.SVG", "a.svg", "c.svg", "d.svg"]
+        #expect(scope.files(in: folder.url).files.map(\.lastPathComponent).sorted() == expected)
+        #expect(scope.files(in: folder.url, entryLimit: 2).hitLimit)
+
+        // Changes reported by the watcher have to follow the same rules.
+        let covered = names.filter { $0.lowercased().hasSuffix("svg") && scope.covers(folder.url.path + "/" + $0) }
+        #expect(covered.map { ($0 as NSString).lastPathComponent }.sorted() == expected)
+        #expect(!scope.covers(folder.url.path + "-other/a.svg"))
+        #expect(!scope.covers(folder.url.path + "/node_modules"))
     }
 
+    @Test func iCloudDriveCountsEvenInsideLibrary() throws {
+        let folder = try TemporaryFolder()
+        let cloud = folder.url.path + "/Library/Mobile Documents/com~apple~CloudDocs"
+        try folder.write("Library/Mobile Documents/com~apple~CloudDocs/a.svg")
+        let scope = Scope(roots: [folder.url.path, cloud], home: folder.url.path)
+        #expect(scope.covers(cloud + "/a.svg"))
+        #expect(scope.files(in: URL(fileURLWithPath: cloud)).files.count == 1)
+        #expect(scope.files(in: folder.url).files.isEmpty)
+    }
+}
+
+struct IconUpdaterTests {
     @Test func secondLookChangesNothing() async throws {
         let folder = try TemporaryFolder()
         for number in 1...5 { try folder.write("\(number).svg") }
-        let updater = IconUpdater()
-        #expect(await updater.update([folder.url]).updated == 5)
-        #expect(await updater.update([folder.url]) == IconUpdater.Summary(found: 5))
-        #expect(await updater.removeIcons(in: [folder.url]).updated == 5)
+        let updater = IconUpdater { drawHere }
+        let scope = Scope(roots: [folder.url.path])
+        #expect(await updater.update([folder.url], in: scope).updated == 5)
+        #expect(await updater.update([folder.url], in: scope) == IconUpdater.Summary(found: 5))
+        #expect(await updater.removeIcons(in: [folder.url], scope: scope) == 5)
+    }
+
+    @Test func aCrashDoesNotStopTheOtherFiles() async throws {
+        let folder = try TemporaryFolder()
+        try folder.write("a.svg")
+        let bad = try folder.write("b.svg", Drawing.blackSquare)
+        try folder.write("c.svg")
+        let calls = Calls()
+        let updater = IconUpdater { { drawing in
+            if drawing == Data(Drawing.blackSquare.utf8) { await calls.add(); return .noAnswer }
+            return await drawHere(drawing)
+        } }
+        let scope = Scope(roots: [folder.url.path])
+        #expect(await updater.update([folder.url], in: scope).updated == 2)
+        #expect(await calls.count == 2, "one more chance")
+        _ = await updater.update([folder.url], in: scope)
+        #expect(await calls.count == 2, "not over and over")
+        try Data(Drawing.whiteStar.utf8).write(to: bad)
+        #expect(await updater.update([folder.url], in: scope).updated == 1)
+    }
+
+    @Test func looksAtNestedFoldersOnce() {
+        let items = ["/a/b", "/a", "/a/b/c", "/ab", "/a b"].map { URL(fileURLWithPath: $0) }
+        #expect(IconUpdater.withoutNested(items).map(\.path).sorted() == ["/a", "/a b", "/ab"])
+    }
+
+    private actor Calls {
+        var count = 0
+        func add() { count += 1 }
     }
 }
 
@@ -163,39 +242,61 @@ struct FolderWatcherTests {
 }
 
 @MainActor
-struct FolderStoreTests {
+struct PlacesTests {
     /// Runs with settings of its own, and removes them again.
-    private func withDefaults(_ test: (UserDefaults) throws -> Void) rethrows {
+    private func withDefaults(_ test: (UserDefaults) async throws -> Void) async rethrows {
         let name = NSTemporaryDirectory() + "svglance-tests-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defer {
             defaults.removePersistentDomain(forName: name)
             try? FileManager.default.removeItem(atPath: name + ".plist")
         }
-        try test(defaults)
+        try await test(defaults)
     }
 
-    @Test func remembersFolders() throws {
-        let folder = try TemporaryFolder()
-        try withDefaults { defaults in
-            try FolderStore(defaults: defaults, sandboxed: false).add(folder.url)
-            let again = FolderStore(defaults: defaults, sandboxed: false)
-            #expect(again.folders.map(\.id) == [folder.url.path])
-            #expect(again.contains(folder.url.appendingPathComponent("a.svg")))
-            #expect(!again.contains(URL(fileURLWithPath: folder.url.path + "-other/a.svg")))
-            again.remove(again.folders[0])
-            #expect(FolderStore(defaults: defaults, sandboxed: false).folders.isEmpty)
+    @Test func remembersEverything() async throws {
+        let home = try TemporaryFolder(), other = try TemporaryFolder()
+        try home.write("inside/a.svg")
+        await withDefaults { defaults in
+            let places = Places(defaults: defaults, home: home.url.path)
+            #expect(places.scope.roots.isEmpty)
+            places.coversHome = true
+            places.folders = [Places.Folder(other.url.path), Places.Folder(home.url.path + "/inside"), Places.Folder("/Volumes/not connected")]
+            let again = Places(defaults: defaults, home: home.url.path)
+            #expect(again.scope.roots == [home.url.path, other.url.path], "no folder twice, and none that is not there")
+            #expect(again.folders.count == 3)
+            #expect(again.folders.filter(\.isAvailable).count == 2)
         }
     }
 
-    @Test func keepsAFolderThatIsNotThereRightNow() throws {
-        var folder: TemporaryFolder? = try TemporaryFolder()
-        try withDefaults { defaults in
-            try FolderStore(defaults: defaults, sandboxed: false).add(folder!.url)
-            folder = nil
-            let again = FolderStore(defaults: defaults, sandboxed: false)
-            #expect(again.folders.count == 1)
-            #expect(again.folders.first?.isAvailable == false)
+    @Test(.timeLimit(.minutes(1))) func coversAWholeHomeAndCleansUpAgain() async throws {
+        let home = try TemporaryFolder()
+        let first = try home.write("Pictures/a.svg")
+        let skipped = try home.write("Work/b.svg")
+        try await withDefaults { defaults in
+            let keeper = FolderKeeper(places: Places(defaults: defaults, home: home.url.path), updater: IconUpdater { drawHere })
+            @MainActor func wait(_ what: @MainActor () -> Bool) async throws {
+                let deadline = Date().addingTimeInterval(15)
+                while !what() {
+                    try #require(Date() < deadline, "took too long, status \(keeper.status), \(keeper.summary)")
+                    try await Task.sleep(for: .milliseconds(50))
+                }
+            }
+            func hasIcon(_ url: URL) -> Bool { getxattr(url.path, XATTR_RESOURCEFORK_NAME, nil, 0, 0, 0) > 0 }
+            keeper.start()
+            #expect(!keeper.isActive)
+            keeper.coverHome()
+            try await wait { hasIcon(first) && hasIcon(skipped) && keeper.status == .idle }
+            #expect(keeper.count == 2)
+            // A file that shows up later, in a folder that did not exist yet.
+            let late = try home.write("New/Folder/c.svg")
+            try await wait { hasIcon(late) }
+            keeper.leaveOut([home.url.appendingPathComponent("Work")])
+            try await wait { !hasIcon(skipped) && keeper.status == .idle }
+            #expect(hasIcon(first))
+            keeper.stopCoveringHome(removingIcons: true)
+            try await wait { !hasIcon(first) && !hasIcon(late) && keeper.status == .idle }
+            #expect(!keeper.isActive)
         }
     }
 }

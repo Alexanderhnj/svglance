@@ -23,7 +23,7 @@ enum SVGProblem: Error, Equatable {
         case .missing:
             return "It was moved or deleted."
         case .noAccess:
-            return "Open it again from Finder, or allow access to its folder."
+            return "You can allow it in System Settings, under Privacy & Security, Files & Folders."
         case .tooBig(let bytes, let limit):
             let style = ByteCountFormatStyle(style: .file)
             return "It is \(style.format(Int64(bytes))). SVGlance opens files up to \(style.format(Int64(limit)))."
