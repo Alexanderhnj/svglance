@@ -52,7 +52,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                Toggle(isOn: Binding(get: { opensAtLogin }, set: setOpensAtLogin)) {
+                Toggle(isOn: Binding(get: { opensAtLogin }, set: { setOpensAtLogin($0) })) {
                     Text("Open at login")
                     Text("So new files get icons after a restart")
                 }
