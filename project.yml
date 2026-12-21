@@ -17,6 +17,12 @@ settings:
     DEAD_CODE_STRIPPING: YES
     # Tests and trial builds change this, so they never share settings with an installed SVGlance.
     SVGLANCE_BUNDLE_ID: com.svglance.app
+    # The public half of the key that signs updates. See release/README.md.
+    SPARKLE_PUBLIC_KEY: "GORRWSXx+ow3ZcMwXh4Rr+vd4fqtxI6Z35LQAaPdvKU="
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.11.0"
 targets:
   SVGlance:
     type: application
@@ -27,6 +33,8 @@ targets:
     dependencies:
       - target: SVGlanceQuickLook
       - target: SVGlanceThumbnail
+      - target: SVGlanceDrawer
+      - package: Sparkle
     settings:
       base:
         PRODUCT_NAME: SVGlance
@@ -35,6 +43,19 @@ targets:
         CODE_SIGN_ENTITLEMENTS: SVG Glance/SVGlance.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  # Draws the Finder icons in a sandbox of its own, so a harmful or broken file can't reach anything.
+  SVGlanceDrawer:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: SVGlanceDrawer
+      - path: SVGlanceShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SVGLANCE_BUNDLE_ID).drawer
+        INFOPLIST_FILE: SVGlanceDrawer/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SVGlanceDrawer/SVGlanceDrawer.entitlements
+        SKIP_INSTALL: YES
   SVGlanceQuickLook:
     type: app-extension
     platform: macOS
@@ -71,9 +92,9 @@ targets:
       - path: SVGlanceTests
       - path: SVGlanceShared
       - path: SVG Glance/Folders
+      - path: SVG Glance/QuickLook
       - path: SVG Glance/Viewer/CanvasGeometry.swift
       - path: SVG Glance/Viewer/PNGExport.swift
-      - path: SVG Glance/App/UpdateChecker.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.svglance.tests

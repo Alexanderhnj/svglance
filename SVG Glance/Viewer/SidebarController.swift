@@ -4,7 +4,6 @@ import AppKit
 @MainActor
 final class SidebarController: NSViewController, NSTableViewDataSource, NSTableViewDelegate, NSSearchFieldDelegate {
     var onSelect: (URL) -> Void = { _ in }
-    var onAllowAccess: () -> Void = {}
 
     private(set) var files: [URL] = []
     private var shown: [URL] = []
@@ -13,8 +12,6 @@ final class SidebarController: NSViewController, NSTableViewDataSource, NSTableV
     private let search = NSSearchField()
     private let folderLabel = NSTextField(labelWithString: "")
     private let emptyLabel = NSTextField(wrappingLabelWithString: "")
-    private let accessBox = NSStackView()
-    private let accessLabel = NSTextField(wrappingLabelWithString: "")
     private var thumbnails: [URL: NSImage] = [:]
     private var isSelecting = false
 
@@ -45,14 +42,8 @@ final class SidebarController: NSViewController, NSTableViewDataSource, NSTableV
         emptyLabel.textColor = .secondaryLabelColor
         emptyLabel.isHidden = true
 
-        accessLabel.font = .systemFont(ofSize: 11)
-        accessLabel.textColor = .secondaryLabelColor
-        accessBox.orientation = .vertical
-        accessBox.alignment = .leading
-        accessBox.setViews([accessLabel, NSButton(title: "Allow Access…", target: self, action: #selector(allowAccess))], in: .top)
-
         let view = NSView()
-        for item in [search, folderLabel, scroll, emptyLabel, accessBox] {
+        for item in [search, folderLabel, scroll, emptyLabel] {
             item.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(item)
         }
@@ -67,28 +58,20 @@ final class SidebarController: NSViewController, NSTableViewDataSource, NSTableV
             scroll.topAnchor.constraint(equalTo: folderLabel.bottomAnchor, constant: 2),
             scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scroll.bottomAnchor.constraint(equalTo: accessBox.topAnchor, constant: -8),
+            scroll.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             emptyLabel.topAnchor.constraint(equalTo: folderLabel.bottomAnchor, constant: 28),
             emptyLabel.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 18),
             emptyLabel.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -18),
-            accessBox.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 18),
-            accessBox.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -14),
-            accessBox.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -14),
         ])
         self.view = view
     }
 
-    @objc private func allowAccess() { onAllowAccess() }
-
-    func show(_ files: [URL], folder: URL, selected: URL, needsAccess: Bool) {
+    func show(_ files: [URL], folder: URL, selected: URL) {
         _ = view
         if files != self.files { thumbnails = thumbnails.filter { files.contains($0.key) } }
         self.files = files
         self.selected = selected
-        let name = FileManager.default.displayName(atPath: folder.path)
-        folderLabel.stringValue = name
-        accessBox.isHidden = !needsAccess
-        accessLabel.stringValue = "Allow access to \(name) to flip through all its SVGs here."
+        folderLabel.stringValue = FileManager.default.displayName(atPath: folder.path)
         reload()
     }
 

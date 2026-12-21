@@ -8,7 +8,6 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
     var onOpen: ([URL]) -> Void = { _ in }
     private(set) var url: URL
 
-    private let keeper: FolderKeeper
     private let canvas = CanvasView()
     private let sidebar = SidebarController()
     private let split = NSSplitViewController()
@@ -22,9 +21,8 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
     private var isLoading = false
     private var artwork: SVGArtwork? { isLoading ? nil : canvas.artwork }
 
-    init(url: URL, keeper: FolderKeeper) {
+    init(url: URL) {
         self.url = url
-        self.keeper = keeper
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 1080, height: 720),
             styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: true)
@@ -66,7 +64,6 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
         canvas.onStep = { [weak self] in self?.sidebar.step($0) }
         canvas.onDrop = { [weak self] in self?.onOpen($0) }
         sidebar.onSelect = { [weak self] in self?.open($0) }
-        sidebar.onAllowAccess = { [weak self] in self?.allowFolderAccess() }
         window.initialFirstResponder = canvas
         open(url)
     }
@@ -130,7 +127,7 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
         let files = (entries ?? []).filter(\.isSVG).sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
         let current = files.first { $0.lastPathComponent == url.lastPathComponent }
         if let current { url = current }
-        sidebar.show(files.isEmpty ? [url] : files, folder: folder, selected: url, needsAccess: entries == nil)
+        sidebar.show(files.isEmpty ? [url] : files, folder: folder, selected: url)
     }
 
     /// Follows changes, so saving in an editor shows up here right away.
@@ -155,28 +152,6 @@ final class ViewerWindowController: NSWindowController, NSWindowDelegate {
         loadTask?.cancel()
         watcher = nil
         onClose(self)
-    }
-
-    private func allowFolderAccess() {
-        let folder = url.deletingLastPathComponent()
-        let panel = NSOpenPanel.folders(message: "Choose \(folder.lastPathComponent) to see all its SVGs. Its files get SVGlance icons too.")
-        panel.allowsMultipleSelection = false
-        // A plain path. With the URL that Finder handed over, the panel opens somewhere else.
-        panel.directoryURL = URL(fileURLWithPath: folder.path, isDirectory: true)
-        guard let window else { return }
-        panel.beginSheetModal(for: window) { [self] response in
-            guard response == .OK, let chosen = panel.url else { return }
-            guard (folder.path + "/").hasPrefix(chosen.standardizedFileURL.path + "/") else {
-                let alert = NSAlert()
-                alert.messageText = "\(url.lastPathComponent) is not in \(chosen.lastPathComponent)"
-                alert.informativeText = "Choose \(folder.lastPathComponent) to see the files next to it."
-                alert.beginSheetModal(for: window) { _ in }
-                return
-            }
-            keeper.add([chosen])
-            watchFolder()
-            refreshSidebar()
-        }
     }
 
     // MARK: Tools

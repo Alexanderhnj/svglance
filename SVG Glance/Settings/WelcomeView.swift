@@ -1,9 +1,12 @@
 import SwiftUI
 
 struct WelcomeView: View {
-    let addFolder: () -> Void
-    let close: () -> Void
+    let turnOn: () -> Void
+    let choose: () -> Void
+    let useSpaceKey: () -> Void
+    @State private var opensAtLogin = true
     @State private var opensSVGs = false
+    @State private var usesSpaceKey = false
 
     var body: some View {
         VStack(spacing: 14) {
@@ -13,7 +16,7 @@ struct WelcomeView: View {
                 .accessibilityHidden(true)
             Text("See every SVG in Finder")
                 .font(.title2.bold())
-            Text("White SVGs disappear on a white background. Pick a folder and SVGlance gives its SVG files icons you can see. The files stay on your Mac.")
+            Text("White SVGs disappear on a white background. SVGlance gives every SVG in your home folder an icon you can see, and new files too. Everything stays on your Mac.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -26,17 +29,24 @@ struct WelcomeView: View {
             .padding(.vertical, 4)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Before, a blank icon. After, a white star on a dark tile.")
-            if !DefaultViewer.isSVGlance {
-                Toggle("Open SVG files with SVGlance", isOn: $opensSVGs)
+            VStack(alignment: .leading, spacing: 6) {
+                Toggle("Open at login, so new files get icons too", isOn: $opensAtLogin)
+                Toggle("Show SVGs clearly when you press Space, too", isOn: $usesSpaceKey)
+                    .help("macOS asks you to allow SVGlance under Accessibility")
+                if !DefaultViewer.isSVGlance { Toggle("Open SVG files with SVGlance", isOn: $opensSVGs) }
             }
             HStack(spacing: 10) {
-                Button("Not Now") { finish(then: close) }
-                    .keyboardShortcut(.cancelAction)
-                Button("Choose Folder…") { finish(then: addFolder) }
+                Button("Choose Folders Instead…") { finish(then: choose) }
+                Button("Turn On") { finish(then: turnOn) }
                     .keyboardShortcut(.defaultAction)
             }
             .controlSize(.large)
             .padding(.top, 6)
+            Text("macOS may ask if SVGlance can use your Desktop, Documents and Downloads folders.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 36)
         .padding(.bottom, 28)
@@ -44,6 +54,8 @@ struct WelcomeView: View {
     }
 
     private func finish(then next: @escaping () -> Void) {
+        if opensAtLogin { try? LoginItem.set(true) }
+        if usesSpaceKey { useSpaceKey() }
         if opensSVGs { Task { _ = await DefaultViewer.makeSVGlance() } }
         next()
     }

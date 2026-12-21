@@ -9,52 +9,85 @@
 /* Begin PBXBuildFile section */
 		035E14A89AA566AFE9B7B566 /* QuickLookThumbnailing.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 81E22D0609E62B5BF89F6F0F /* QuickLookThumbnailing.framework */; };
 		036A6F2FEFA24C820CA28474 /* FolderWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B67EFEABF3A2F67951B1AC2C /* FolderWatcher.swift */; };
-		059C93490D359EBFE2445BE9 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F9AD9AF354950877D7CECA9 /* UpdateChecker.swift */; };
+		04E1E9F7118C4FEB0CC5C101 /* IconDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */; };
 		0893F064AEBDEA861C72765E /* Backdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15548AFF8A81E6D10F014A77 /* Backdrop.swift */; };
 		0E1C1DE0592444716EA5D7A6 /* IconTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2702A8309E17959ADE64FA9 /* IconTile.swift */; };
-		12421A6F77D826A53A0F72C8 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F9AD9AF354950877D7CECA9 /* UpdateChecker.swift */; };
+		0E82327BF1B47D8E8AA5B814 /* IconTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2702A8309E17959ADE64FA9 /* IconTile.swift */; };
+		101E9BAC5C9AE04BD5CD18D7 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = 029AFE89E6A8BC3258A114D9 /* Links.swift */; };
 		1273CEDB94933507A93BB1D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D8383E880BE0DE49FF2BA83 /* Assets.xcassets */; };
 		151DFC65D4D69B8CDA6B86BE /* IconTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2702A8309E17959ADE64FA9 /* IconTile.swift */; };
 		17C079B12FDAC80161608191 /* SidebarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF0BE1FC55EEEACC36EAB1D /* SidebarController.swift */; };
 		18D656A868B0E37AA09AEEEC /* SVGArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */; };
+		1D296E69520B7511B7FB7590 /* IconHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23EE6534CE1543B8120DC4AC /* IconHelper.swift */; };
+		249096CAEC164ED87CDB954F /* IconDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */; };
 		27F8A93846A2011D710C3044 /* FolderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B0B5A55EA33D9D7BD6BBDA /* FolderTests.swift */; };
+		280FF6E25FE3106E8CD69389 /* PreviewPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAB5890AD8FB0E4D216DE88 /* PreviewPanel.swift */; };
+		2F7D966AF53CA017A79443F6 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231F762A07C284B69BB56AAC /* Updater.swift */; };
+		31A8008206CC03B606709F3D /* IconFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */; };
 		355885A31B69C2DC2CC59240 /* Backdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15548AFF8A81E6D10F014A77 /* Backdrop.swift */; };
+		36498C533CBD0BC930233F05 /* Scope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4270E4AC7F56076EC702EDB2 /* Scope.swift */; };
+		3B1393EF8660E68EC8A57CED /* Backdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15548AFF8A81E6D10F014A77 /* Backdrop.swift */; };
 		3E1D4338245F6D457D8B8B0D /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC28F15EEE1D497068B275A /* MainMenu.swift */; };
+		40EE9BD9743684C471B94A31 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94ECC9350D3C1F3DC75F80A0 /* LoginItem.swift */; };
+		4600282B34737EA6896A2E2F /* IconFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */; };
+		4A77C8F7B801371AC5175FFE /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898565DC83A5388E32CDEFA3 /* PreviewView.swift */; };
+		4B9DE724180F4F8D042C6653 /* SpaceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BEFDF976A378612108BF04F /* SpaceKey.swift */; };
 		4C94E6D183D3A6A147A64259 /* ViewerWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61510D15FB6512241A01658D /* ViewerWindowController.swift */; };
 		4E972F83BCC5905A491FB786 /* FolderKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AC6951BEB041F1A3F5621A /* FolderKeeper.swift */; };
+		4F91668A43D10A9A9EE3AE54 /* KeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E150FE81782187B151480FA1 /* KeyTests.swift */; };
+		5BF4C3D399BBF857D2AC64A4 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898565DC83A5388E32CDEFA3 /* PreviewView.swift */; };
+		6005E8C9D54AB2E01B4D160B /* IconFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */; };
 		62D27269FFAAE507297994C2 /* Backdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15548AFF8A81E6D10F014A77 /* Backdrop.swift */; };
+		6CC54D5C889FC92B553D1C2D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47473AAC771E9B68B9ED84A /* main.swift */; };
 		6D0B8011F806BFA809A680BA /* FolderWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B67EFEABF3A2F67951B1AC2C /* FolderWatcher.swift */; };
+		6F2F5DCC13C8CE6F71650FF9 /* Scope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4270E4AC7F56076EC702EDB2 /* Scope.swift */; };
 		6FF649844B2A279B4C463EE2 /* CanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFED3ED88C7C205F39CCB754 /* CanvasView.swift */; };
+		72B69EE57C77258E3A7E9F49 /* IconDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */; };
 		735710E09A7749923AD353CC /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4674082ECD06CBBF3BAC06B /* WelcomeView.swift */; };
 		74638199881B1054FC1D189F /* IconUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 068B047892F1B9A99B07EF2B /* IconUpdater.swift */; };
 		7502A5ACE93F7B37ED318815 /* SVGArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */; };
+		7FCB1F7DD14EDD82C5897FE1 /* SpaceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BEFDF976A378612108BF04F /* SpaceKey.swift */; };
 		86275C435FB665ADC9A90CCF /* IconUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 068B047892F1B9A99B07EF2B /* IconUpdater.swift */; };
 		86465A3B0DE72ADADD27FD3C /* FinderIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57057B347183505FDD528B92 /* FinderIcon.swift */; };
+		87933952B0CDF0B46EBB9175 /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1C7236A134DFBFAD90FBF1 /* Places.swift */; };
 		88CC96021A904FBF92460478 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6A136D6FD7CF429CEFD2EE /* AppDelegate.swift */; };
+		8A62D5CF3BD7C328C4910464 /* SVGlanceDrawer.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = DC64D05F5D0138042A6C1B56 /* SVGlanceDrawer.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8C12FECB3AE8625FDF123C58 /* IconTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2702A8309E17959ADE64FA9 /* IconTile.swift */; };
 		8D40248CE4A24655B9E60CA7 /* PNGExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1244070FD244A11D2D12E2F2 /* PNGExport.swift */; };
-		919CBFA55116DA614B9F6065 /* FolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695532EDF33CBAEC6DD45BF3 /* FolderStore.swift */; };
+		8D986D767335535B40A5D922 /* IconHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23EE6534CE1543B8120DC4AC /* IconHelper.swift */; };
 		92C8DDC1B8EBAF37233E0764 /* SVGlanceThumbnail.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1B45BCCDD5435CC9BC4E0F57 /* SVGlanceThumbnail.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9ADAC0EFFCB71DED5799106E /* SVGlanceQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6DDF1D3313443BF3C4F51F85 /* SVGlanceQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9B83B5575B5B5C2D0D4D1F0F /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 740966F274E73489912BA22A /* Sparkle */; };
 		9C1B7ECF3D13F32247957E06 /* FolderKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AC6951BEB041F1A3F5621A /* FolderKeeper.swift */; };
 		9E33032531166969B94B94B9 /* LookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A73BAB37FC6ED4DC269A1F94 /* LookTests.swift */; };
 		A51FCFC99E0F85635090DA31 /* FinderIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57057B347183505FDD528B92 /* FinderIcon.swift */; };
 		A65F9C8090C2B0FEC7C1A0BB /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79FF0804DC508952409A0156 /* Support.swift */; };
-		AF03F9B0742C76CD8CD62835 /* FolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695532EDF33CBAEC6DD45BF3 /* FolderStore.swift */; };
+		AFC2C40279B70AACC61F6939 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898565DC83A5388E32CDEFA3 /* PreviewView.swift */; };
 		B3DED68E2D8A8E02576B442E /* SVGArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A0621C94883B1AA909DE85 /* SVGArtworkTests.swift */; };
+		B45E09D2CABC9E309490B28F /* IconDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */; };
+		B53AD9C8E5F5660E84F9041B /* FinderSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8887507FA05402CC79B01445 /* FinderSelection.swift */; };
 		B630800EA3326A4461C6D21F /* StatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED57B44C1308F6086DB8032B /* StatusMenu.swift */; };
 		B985A04D70062474564930A3 /* SVGArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */; };
+		BA61314F6A18D039ED2242A0 /* PreviewPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAB5890AD8FB0E4D216DE88 /* PreviewPanel.swift */; };
 		C005705D33B8592A847B024A /* CanvasGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393285ACCADA207A535290A8 /* CanvasGeometry.swift */; };
+		C345E4420C483C2FAB22358D /* SVGArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */; };
+		C3A6B0B88F2139615DC12AC1 /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1C7236A134DFBFAD90FBF1 /* Places.swift */; };
 		C3E2A8A13AEC45E7D9D97C73 /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F9377819D14D7BE9091EE08 /* Quartz.framework */; };
 		C903CC07896E55DD6571E72E /* IconTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2702A8309E17959ADE64FA9 /* IconTile.swift */; };
+		CDD2158A35FCD949349B65EE /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898565DC83A5388E32CDEFA3 /* PreviewView.swift */; };
 		D53807140C10A2BFFF5F4484 /* PNGExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1244070FD244A11D2D12E2F2 /* PNGExport.swift */; };
 		D732CF196D58935E16DB6DE2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1EC5E9AAE664164F699D64 /* SettingsView.swift */; };
+		DA46AB13B407A5A53DC2E38D /* FinderSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8887507FA05402CC79B01445 /* FinderSelection.swift */; };
 		DBF355CD61FF15B3CFDEB8F0 /* SVGArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */; };
 		DC8014708AE3BD10044CF7AB /* Backdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15548AFF8A81E6D10F014A77 /* Backdrop.swift */; };
 		DCFAD012569229CE2C6AFA9A /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3720117A89956D093067A33B /* PreviewViewController.swift */; };
+		DE11F86104FC2ECD8BDEA378 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898565DC83A5388E32CDEFA3 /* PreviewView.swift */; };
+		E001D54184349A2B115B08BD /* IconDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */; };
+		EA127DE783F8ADCB445045F3 /* IconFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */; };
 		ECFB53C1C9D353FC90B8A26D /* DefaultViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2669F4EB5A1FBE5B8DD57A /* DefaultViewer.swift */; };
 		F004B5169744F10DA91D4CAA /* ThumbnailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA187BF02CF58D97AF5C47C /* ThumbnailProvider.swift */; };
 		FD522678F3712A01A24EC408 /* CanvasGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393285ACCADA207A535290A8 /* CanvasGeometry.swift */; };
+		FF8CF77CA425789B71DAEC1D /* IconFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,9 +105,26 @@
 			remoteGlobalIDString = B12BD9CF6C6BDDC83C169D18;
 			remoteInfo = SVGlanceQuickLook;
 		};
+		CEC5663A53CC2BAF95926478 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC55BF7FB74513A4DAF6D91F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2D88212F5D1F2FFEBEE1381C;
+			remoteInfo = SVGlanceDrawer;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		AF7F5F85D5872201FB7AEAF4 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/XPCServices";
+			dstSubfolderSpec = 16;
+			files = (
+				8A62D5CF3BD7C328C4910464 /* SVGlanceDrawer.xpc in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B38C05CD37104BA66F5E0C44 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -90,48 +140,71 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		029AFE89E6A8BC3258A114D9 /* Links.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Links.swift; sourceTree = "<group>"; };
 		068B047892F1B9A99B07EF2B /* IconUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconUpdater.swift; sourceTree = "<group>"; };
 		0BA187BF02CF58D97AF5C47C /* ThumbnailProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailProvider.swift; sourceTree = "<group>"; };
+		0BEFDF976A378612108BF04F /* SpaceKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceKey.swift; sourceTree = "<group>"; };
 		10B0B5A55EA33D9D7BD6BBDA /* FolderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderTests.swift; sourceTree = "<group>"; };
 		1244070FD244A11D2D12E2F2 /* PNGExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PNGExport.swift; sourceTree = "<group>"; };
 		15548AFF8A81E6D10F014A77 /* Backdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backdrop.swift; sourceTree = "<group>"; };
 		1B1AC7DBDC2F48DA635DDE2D /* SVGlanceThumbnail.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SVGlanceThumbnail.entitlements; sourceTree = "<group>"; };
 		1B45BCCDD5435CC9BC4E0F57 /* SVGlanceThumbnail.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SVGlanceThumbnail.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		2F9AD9AF354950877D7CECA9 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		231F762A07C284B69BB56AAC /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
+		23EE6534CE1543B8120DC4AC /* IconHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconHelper.swift; sourceTree = "<group>"; };
 		3720117A89956D093067A33B /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		393285ACCADA207A535290A8 /* CanvasGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasGeometry.swift; sourceTree = "<group>"; };
+		3D82B1451C8FF7E6DD2380CE /* SVGlanceDrawer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SVGlanceDrawer.entitlements; sourceTree = "<group>"; };
+		4270E4AC7F56076EC702EDB2 /* Scope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scope.swift; sourceTree = "<group>"; };
 		42AC6951BEB041F1A3F5621A /* FolderKeeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderKeeper.swift; sourceTree = "<group>"; };
 		4AC28F15EEE1D497068B275A /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
 		57057B347183505FDD528B92 /* FinderIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderIcon.swift; sourceTree = "<group>"; };
 		5F9377819D14D7BE9091EE08 /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = System/Library/Frameworks/Quartz.framework; sourceTree = SDKROOT; };
 		61510D15FB6512241A01658D /* ViewerWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerWindowController.swift; sourceTree = "<group>"; };
-		695532EDF33CBAEC6DD45BF3 /* FolderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderStore.swift; sourceTree = "<group>"; };
 		6DDF1D3313443BF3C4F51F85 /* SVGlanceQuickLook.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SVGlanceQuickLook.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconFile.swift; sourceTree = "<group>"; };
 		6F8D9B490BC4750C49D1B0D9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		79FF0804DC508952409A0156 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
 		7D8383E880BE0DE49FF2BA83 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7ED2B7F9C4A6A466606501B8 /* SVGlance.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SVGlance.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		81E22D0609E62B5BF89F6F0F /* QuickLookThumbnailing.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuickLookThumbnailing.framework; path = System/Library/Frameworks/QuickLookThumbnailing.framework; sourceTree = SDKROOT; };
 		8418C0E4CF86F27F156FDF58 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8887507FA05402CC79B01445 /* FinderSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderSelection.swift; sourceTree = "<group>"; };
+		898565DC83A5388E32CDEFA3 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
 		8AF0BE1FC55EEEACC36EAB1D /* SidebarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarController.swift; sourceTree = "<group>"; };
+		8B1C7236A134DFBFAD90FBF1 /* Places.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Places.swift; sourceTree = "<group>"; };
 		8B2669F4EB5A1FBE5B8DD57A /* DefaultViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultViewer.swift; sourceTree = "<group>"; };
+		8EAB5890AD8FB0E4D216DE88 /* PreviewPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewPanel.swift; sourceTree = "<group>"; };
+		94ECC9350D3C1F3DC75F80A0 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		A4674082ECD06CBBF3BAC06B /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		A73BAB37FC6ED4DC269A1F94 /* LookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookTests.swift; sourceTree = "<group>"; };
 		ABBA9CA258BF524EEF5BD701 /* SVGlance.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SVGlance.entitlements; sourceTree = "<group>"; };
+		AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconDrawing.swift; sourceTree = "<group>"; };
 		B67EFEABF3A2F67951B1AC2C /* FolderWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderWatcher.swift; sourceTree = "<group>"; };
+		BCABF9689B51B39AAAA79162 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BFED3ED88C7C205F39CCB754 /* CanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasView.swift; sourceTree = "<group>"; };
 		C6A0621C94883B1AA909DE85 /* SVGArtworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGArtworkTests.swift; sourceTree = "<group>"; };
 		CA6A136D6FD7CF429CEFD2EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CC5AE0AC4949A9A3FE6072AC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CEFEAD694F2CC164621CBBAD /* SVGlanceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SVGlanceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGArtwork.swift; sourceTree = "<group>"; };
+		DC64D05F5D0138042A6C1B56 /* SVGlanceDrawer.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = SVGlanceDrawer.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
+		E150FE81782187B151480FA1 /* KeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyTests.swift; sourceTree = "<group>"; };
 		E33ED44C50A5F93212D0A8A2 /* SVGlanceQuickLook.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SVGlanceQuickLook.entitlements; sourceTree = "<group>"; };
+		E47473AAC771E9B68B9ED84A /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		ED57B44C1308F6086DB8032B /* StatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenu.swift; sourceTree = "<group>"; };
 		EE1EC5E9AAE664164F699D64 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		F2702A8309E17959ADE64FA9 /* IconTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconTile.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		46E822E78730F77B6994115B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B83B5575B5B5C2D0D4D1F0F /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C4070144194A8B39688B7E9E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -155,6 +228,7 @@
 			isa = PBXGroup;
 			children = (
 				21F089A61CC2EF4C80021ED0 /* SVG Glance */,
+				0D3731C6E424096CE270B2E8 /* SVGlanceDrawer */,
 				FDF2B479160C0FFCFAB48A4C /* SVGlanceQuickLook */,
 				94BB06A99664AEF9AB79C232 /* SVGlanceShared */,
 				B18185670C4C794BFEBD1D48 /* SVGlanceTests */,
@@ -176,6 +250,16 @@
 			path = Viewer;
 			sourceTree = "<group>";
 		};
+		0D3731C6E424096CE270B2E8 /* SVGlanceDrawer */ = {
+			isa = PBXGroup;
+			children = (
+				BCABF9689B51B39AAAA79162 /* Info.plist */,
+				E47473AAC771E9B68B9ED84A /* main.swift */,
+				3D82B1451C8FF7E6DD2380CE /* SVGlanceDrawer.entitlements */,
+			);
+			path = SVGlanceDrawer;
+			sourceTree = "<group>";
+		};
 		21F089A61CC2EF4C80021ED0 /* SVG Glance */ = {
 			isa = PBXGroup;
 			children = (
@@ -184,6 +268,7 @@
 				ABBA9CA258BF524EEF5BD701 /* SVGlance.entitlements */,
 				5BCC5CAB9E9F8988838C9127 /* App */,
 				A152666165C865B22ED18BBE /* Folders */,
+				66C24DA57F2499692D56E997 /* QuickLook */,
 				793F34BEB29DE08B88489B90 /* Settings */,
 				0A04B18AD927E33ACF296A6C /* Viewer */,
 			);
@@ -204,16 +289,28 @@
 			children = (
 				CA6A136D6FD7CF429CEFD2EE /* AppDelegate.swift */,
 				8B2669F4EB5A1FBE5B8DD57A /* DefaultViewer.swift */,
+				029AFE89E6A8BC3258A114D9 /* Links.swift */,
 				4AC28F15EEE1D497068B275A /* MainMenu.swift */,
 				ED57B44C1308F6086DB8032B /* StatusMenu.swift */,
-				2F9AD9AF354950877D7CECA9 /* UpdateChecker.swift */,
+				231F762A07C284B69BB56AAC /* Updater.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		66C24DA57F2499692D56E997 /* QuickLook */ = {
+			isa = PBXGroup;
+			children = (
+				8887507FA05402CC79B01445 /* FinderSelection.swift */,
+				8EAB5890AD8FB0E4D216DE88 /* PreviewPanel.swift */,
+				0BEFDF976A378612108BF04F /* SpaceKey.swift */,
+			);
+			path = QuickLook;
 			sourceTree = "<group>";
 		};
 		793F34BEB29DE08B88489B90 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				94ECC9350D3C1F3DC75F80A0 /* LoginItem.swift */,
 				EE1EC5E9AAE664164F699D64 /* SettingsView.swift */,
 				A4674082ECD06CBBF3BAC06B /* WelcomeView.swift */,
 			);
@@ -224,7 +321,10 @@
 			isa = PBXGroup;
 			children = (
 				15548AFF8A81E6D10F014A77 /* Backdrop.swift */,
+				AD3E019E74DA42C9D7EC4F0E /* IconDrawing.swift */,
+				6F5CA88C9B692EF0CB3A0C85 /* IconFile.swift */,
 				F2702A8309E17959ADE64FA9 /* IconTile.swift */,
+				898565DC83A5388E32CDEFA3 /* PreviewView.swift */,
 				D7C167BE2FCBEDC6571D434C /* SVGArtwork.swift */,
 			);
 			path = SVGlanceShared;
@@ -235,9 +335,11 @@
 			children = (
 				57057B347183505FDD528B92 /* FinderIcon.swift */,
 				42AC6951BEB041F1A3F5621A /* FolderKeeper.swift */,
-				695532EDF33CBAEC6DD45BF3 /* FolderStore.swift */,
 				B67EFEABF3A2F67951B1AC2C /* FolderWatcher.swift */,
+				23EE6534CE1543B8120DC4AC /* IconHelper.swift */,
 				068B047892F1B9A99B07EF2B /* IconUpdater.swift */,
+				8B1C7236A134DFBFAD90FBF1 /* Places.swift */,
+				4270E4AC7F56076EC702EDB2 /* Scope.swift */,
 			);
 			path = Folders;
 			sourceTree = "<group>";
@@ -246,6 +348,7 @@
 			isa = PBXGroup;
 			children = (
 				10B0B5A55EA33D9D7BD6BBDA /* FolderTests.swift */,
+				E150FE81782187B151480FA1 /* KeyTests.swift */,
 				A73BAB37FC6ED4DC269A1F94 /* LookTests.swift */,
 				79FF0804DC508952409A0156 /* Support.swift */,
 				C6A0621C94883B1AA909DE85 /* SVGArtworkTests.swift */,
@@ -267,6 +370,7 @@
 			isa = PBXGroup;
 			children = (
 				7ED2B7F9C4A6A466606501B8 /* SVGlance.app */,
+				DC64D05F5D0138042A6C1B56 /* SVGlanceDrawer.xpc */,
 				6DDF1D3313443BF3C4F51F85 /* SVGlanceQuickLook.appex */,
 				CEFEAD694F2CC164621CBBAD /* SVGlanceTests.xctest */,
 				1B45BCCDD5435CC9BC4E0F57 /* SVGlanceThumbnail.appex */,
@@ -287,6 +391,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2D88212F5D1F2FFEBEE1381C /* SVGlanceDrawer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1E151092222C21E77E1C962 /* Build configuration list for PBXNativeTarget "SVGlanceDrawer" */;
+			buildPhases = (
+				191867F54CCC668B05B6E6D1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SVGlanceDrawer;
+			packageProductDependencies = (
+			);
+			productName = SVGlanceDrawer;
+			productReference = DC64D05F5D0138042A6C1B56 /* SVGlanceDrawer.xpc */;
+			productType = "com.apple.product-type.xpc-service";
+		};
 		7730956A6FA5C1DFC095C099 /* SVGlanceThumbnail */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5FF5208C421DA2DEC2668B7D /* Build configuration list for PBXNativeTarget "SVGlanceThumbnail" */;
@@ -311,6 +432,8 @@
 			buildPhases = (
 				1CF7D67D1996BB3F4170D51B /* Sources */,
 				11420630EB601DD392EAEEA3 /* Resources */,
+				AF7F5F85D5872201FB7AEAF4 /* CopyFiles */,
+				46E822E78730F77B6994115B /* Frameworks */,
 				B38C05CD37104BA66F5E0C44 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -318,9 +441,11 @@
 			dependencies = (
 				2B71825797F8482280E538F3 /* PBXTargetDependency */,
 				FAEC128585F685B3D79F3710 /* PBXTargetDependency */,
+				3B33720356B5ADD16FA4DE4C /* PBXTargetDependency */,
 			);
 			name = SVGlance;
 			packageProductDependencies = (
+				740966F274E73489912BA22A /* Sparkle */,
 			);
 			productName = SVGlance;
 			productReference = 7ED2B7F9C4A6A466606501B8 /* SVGlance.app */;
@@ -370,6 +495,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					2D88212F5D1F2FFEBEE1381C = {
+						DevelopmentTeam = 2M22F8FTD7;
+						ProvisioningStyle = Automatic;
+					};
 					7730956A6FA5C1DFC095C099 = {
 						DevelopmentTeam = 2M22F8FTD7;
 						ProvisioningStyle = Automatic;
@@ -397,12 +526,16 @@
 			);
 			mainGroup = 0139736372814048A9D7C4F3;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				971AAD31ABDA7B8E143353E9 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F30FAC15D92702740E0FD312 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				AEFA0061D88328BE7FDCF4EB /* SVGlance */,
+				2D88212F5D1F2FFEBEE1381C /* SVGlanceDrawer */,
 				B12BD9CF6C6BDDC83C169D18 /* SVGlanceQuickLook */,
 				7730956A6FA5C1DFC095C099 /* SVGlanceThumbnail */,
 				FCDDBF459C11C35135D37419 /* SVGlanceTests */,
@@ -422,6 +555,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		191867F54CCC668B05B6E6D1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B1393EF8660E68EC8A57CED /* Backdrop.swift in Sources */,
+				04E1E9F7118C4FEB0CC5C101 /* IconDrawing.swift in Sources */,
+				31A8008206CC03B606709F3D /* IconFile.swift in Sources */,
+				0E82327BF1B47D8E8AA5B814 /* IconTile.swift in Sources */,
+				AFC2C40279B70AACC61F6939 /* PreviewView.swift in Sources */,
+				C345E4420C483C2FAB22358D /* SVGArtwork.swift in Sources */,
+				6CC54D5C889FC92B553D1C2D /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1CF7D67D1996BB3F4170D51B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -432,18 +579,28 @@
 				6FF649844B2A279B4C463EE2 /* CanvasView.swift in Sources */,
 				ECFB53C1C9D353FC90B8A26D /* DefaultViewer.swift in Sources */,
 				86465A3B0DE72ADADD27FD3C /* FinderIcon.swift in Sources */,
+				B53AD9C8E5F5660E84F9041B /* FinderSelection.swift in Sources */,
 				4E972F83BCC5905A491FB786 /* FolderKeeper.swift in Sources */,
-				AF03F9B0742C76CD8CD62835 /* FolderStore.swift in Sources */,
 				6D0B8011F806BFA809A680BA /* FolderWatcher.swift in Sources */,
+				B45E09D2CABC9E309490B28F /* IconDrawing.swift in Sources */,
+				EA127DE783F8ADCB445045F3 /* IconFile.swift in Sources */,
+				8D986D767335535B40A5D922 /* IconHelper.swift in Sources */,
 				8C12FECB3AE8625FDF123C58 /* IconTile.swift in Sources */,
 				86275C435FB665ADC9A90CCF /* IconUpdater.swift in Sources */,
+				101E9BAC5C9AE04BD5CD18D7 /* Links.swift in Sources */,
+				40EE9BD9743684C471B94A31 /* LoginItem.swift in Sources */,
 				3E1D4338245F6D457D8B8B0D /* MainMenu.swift in Sources */,
 				D53807140C10A2BFFF5F4484 /* PNGExport.swift in Sources */,
+				C3A6B0B88F2139615DC12AC1 /* Places.swift in Sources */,
+				BA61314F6A18D039ED2242A0 /* PreviewPanel.swift in Sources */,
+				4A77C8F7B801371AC5175FFE /* PreviewView.swift in Sources */,
 				B985A04D70062474564930A3 /* SVGArtwork.swift in Sources */,
+				36498C533CBD0BC930233F05 /* Scope.swift in Sources */,
 				D732CF196D58935E16DB6DE2 /* SettingsView.swift in Sources */,
 				17C079B12FDAC80161608191 /* SidebarController.swift in Sources */,
+				4B9DE724180F4F8D042C6653 /* SpaceKey.swift in Sources */,
 				B630800EA3326A4461C6D21F /* StatusMenu.swift in Sources */,
-				12421A6F77D826A53A0F72C8 /* UpdateChecker.swift in Sources */,
+				2F7D966AF53CA017A79443F6 /* Updater.swift in Sources */,
 				4C94E6D183D3A6A147A64259 /* ViewerWindowController.swift in Sources */,
 				735710E09A7749923AD353CC /* WelcomeView.swift in Sources */,
 			);
@@ -454,7 +611,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				0893F064AEBDEA861C72765E /* Backdrop.swift in Sources */,
+				72B69EE57C77258E3A7E9F49 /* IconDrawing.swift in Sources */,
+				4600282B34737EA6896A2E2F /* IconFile.swift in Sources */,
 				151DFC65D4D69B8CDA6B86BE /* IconTile.swift in Sources */,
+				CDD2158A35FCD949349B65EE /* PreviewView.swift in Sources */,
 				7502A5ACE93F7B37ED318815 /* SVGArtwork.swift in Sources */,
 				F004B5169744F10DA91D4CAA /* ThumbnailProvider.swift in Sources */,
 			);
@@ -465,7 +625,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC8014708AE3BD10044CF7AB /* Backdrop.swift in Sources */,
+				E001D54184349A2B115B08BD /* IconDrawing.swift in Sources */,
+				FF8CF77CA425789B71DAEC1D /* IconFile.swift in Sources */,
 				C903CC07896E55DD6571E72E /* IconTile.swift in Sources */,
+				DE11F86104FC2ECD8BDEA378 /* PreviewView.swift in Sources */,
 				DCFAD012569229CE2C6AFA9A /* PreviewViewController.swift in Sources */,
 				DBF355CD61FF15B3CFDEB8F0 /* SVGArtwork.swift in Sources */,
 			);
@@ -478,18 +641,26 @@
 				62D27269FFAAE507297994C2 /* Backdrop.swift in Sources */,
 				FD522678F3712A01A24EC408 /* CanvasGeometry.swift in Sources */,
 				A51FCFC99E0F85635090DA31 /* FinderIcon.swift in Sources */,
+				DA46AB13B407A5A53DC2E38D /* FinderSelection.swift in Sources */,
 				9C1B7ECF3D13F32247957E06 /* FolderKeeper.swift in Sources */,
-				919CBFA55116DA614B9F6065 /* FolderStore.swift in Sources */,
 				27F8A93846A2011D710C3044 /* FolderTests.swift in Sources */,
 				036A6F2FEFA24C820CA28474 /* FolderWatcher.swift in Sources */,
+				249096CAEC164ED87CDB954F /* IconDrawing.swift in Sources */,
+				6005E8C9D54AB2E01B4D160B /* IconFile.swift in Sources */,
+				1D296E69520B7511B7FB7590 /* IconHelper.swift in Sources */,
 				0E1C1DE0592444716EA5D7A6 /* IconTile.swift in Sources */,
 				74638199881B1054FC1D189F /* IconUpdater.swift in Sources */,
+				4F91668A43D10A9A9EE3AE54 /* KeyTests.swift in Sources */,
 				9E33032531166969B94B94B9 /* LookTests.swift in Sources */,
 				8D40248CE4A24655B9E60CA7 /* PNGExport.swift in Sources */,
+				87933952B0CDF0B46EBB9175 /* Places.swift in Sources */,
+				280FF6E25FE3106E8CD69389 /* PreviewPanel.swift in Sources */,
+				5BF4C3D399BBF857D2AC64A4 /* PreviewView.swift in Sources */,
 				18D656A868B0E37AA09AEEEC /* SVGArtwork.swift in Sources */,
 				B3DED68E2D8A8E02576B442E /* SVGArtworkTests.swift in Sources */,
+				6F2F5DCC13C8CE6F71650FF9 /* Scope.swift in Sources */,
+				7FCB1F7DD14EDD82C5897FE1 /* SpaceKey.swift in Sources */,
 				A65F9C8090C2B0FEC7C1A0BB /* Support.swift in Sources */,
-				059C93490D359EBFE2445BE9 /* UpdateChecker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -500,6 +671,11 @@
 			isa = PBXTargetDependency;
 			target = B12BD9CF6C6BDDC83C169D18 /* SVGlanceQuickLook */;
 			targetProxy = 77904FCE9E7151669FB09757 /* PBXContainerItemProxy */;
+		};
+		3B33720356B5ADD16FA4DE4C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2D88212F5D1F2FFEBEE1381C /* SVGlanceDrawer */;
+			targetProxy = CEC5663A53CC2BAF95926478 /* PBXContainerItemProxy */;
 		};
 		FAEC128585F685B3D79F3710 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -573,10 +749,43 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				SPARKLE_PUBLIC_KEY = "GORRWSXx+ow3ZcMwXh4Rr+vd4fqtxI6Z35LQAaPdvKU=";
 				SVGLANCE_BUNDLE_ID = com.svglance.app;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		3771F6877D83AAF85CC30482 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SVGlanceDrawer/SVGlanceDrawer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = SVGlanceDrawer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SVGLANCE_BUNDLE_ID).drawer";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		5D909A23F3015DE8ED75A57F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SVGlanceDrawer/SVGlanceDrawer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = SVGlanceDrawer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SVGLANCE_BUNDLE_ID).drawer";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Debug;
 		};
@@ -637,6 +846,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				SPARKLE_PUBLIC_KEY = "GORRWSXx+ow3ZcMwXh4Rr+vd4fqtxI6Z35LQAaPdvKU=";
 				SVGLANCE_BUNDLE_ID = com.svglance.app;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -830,7 +1040,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		B1E151092222C21E77E1C962 /* Build configuration list for PBXNativeTarget "SVGlanceDrawer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D909A23F3015DE8ED75A57F /* Debug */,
+				3771F6877D83AAF85CC30482 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		971AAD31ABDA7B8E143353E9 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		740966F274E73489912BA22A /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 971AAD31ABDA7B8E143353E9 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BC55BF7FB74513A4DAF6D91F /* Project object */;
 }

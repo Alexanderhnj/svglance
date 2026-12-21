@@ -16,37 +16,47 @@ enum Main {
 /// Starts everything, and opens the windows.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private static let welcomedKey = "SVGlanceDidShowFolderOnboarding"
+    private static let welcomedKey = "welcomed"
 
     private let keeper = FolderKeeper()
-    private let updates = UpdateChecker()
+    private let spaceKey = SpaceKey()
+    private let updater = Updater()
     private var statusMenu: StatusMenu?
     private var viewers: [ViewerWindowController] = []
     private var windows: [String: NSWindow] = [:]
     private var closeObserver: NSObjectProtocol?
-    private var statusObserver: AnyCancellable?
+    private var observers: Set<AnyCancellable> = []
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         NSApp.mainMenu = MainMenu.make()
+        UserDefaults.standard.register(defaults: [StatusMenu.visibleKey: true])
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let menu = StatusMenu(app: self, keeper: keeper, updates: updates)
+        let menu = StatusMenu(app: self, keeper: keeper, updater: updater)
         statusMenu = menu
-        statusObserver = keeper.objectWillChange.receive(on: RunLoop.main).sink { [weak menu] in menu?.refreshSummary() }
+        keeper.objectWillChange.receive(on: RunLoop.main).sink { [weak menu] in menu?.refresh() }.store(in: &observers)
+        NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)
+            .sink { [weak menu] _ in menu?.refresh() }.store(in: &observers)
+        updater.isBusy = { [weak self] in self?.hasWindow ?? false }
+        spaceKey.panel.onOpen = { [weak self] in self?.open([$0]) }
         closeObserver = NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { [weak self] _ in
             // The window still counts as open until this has finished.
-            Task { @MainActor in self?.updateDockIcon() }
+            Task { @MainActor in
+                self?.updateDockIcon()
+                self?.updater.installIfWaiting()
+            }
         }
         keeper.start()
+        spaceKey.start()
 
         #if DEBUG
         if openTestWindow() { return }
         #endif
-        updates.start()
+        updater.start()
         // Files opened from Finder arrive before this, and then the file is what the user wants to see.
-        if viewers.isEmpty, keeper.folders.isEmpty, !UserDefaults.standard.bool(forKey: Self.welcomedKey) { showWelcome() }
+        if viewers.isEmpty, !keeper.isActive, !UserDefaults.standard.bool(forKey: Self.welcomedKey) { showWelcome() }
         UserDefaults.standard.set(true, forKey: Self.welcomedKey)
     }
 
@@ -68,7 +78,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 viewer.showWindow(nil)
                 continue
             }
-            let viewer = ViewerWindowController(url: url, keeper: keeper)
+            let viewer = ViewerWindowController(url: url)
             viewer.onClose = { [weak self] closed in self?.viewers.removeAll { $0 === closed } }
             viewer.onOpen = { [weak self] in self?.open($0) }
             viewers.append(viewer)
@@ -85,24 +95,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if panel.runModal() == .OK { open(panel.urls) }
     }
 
-    // MARK: Folders and other windows
-
-    @objc func addFolder(_ sender: Any?) {
-        NSApp.activate(ignoringOtherApps: true)
-        let panel = NSOpenPanel.folders(message: "Choose folders with SVG files. SVGlance gives the files icons you can see.")
-        if panel.runModal() == .OK {
-            keeper.add(panel.urls)
-            windows["welcome"]?.close()
-        }
-    }
+    // MARK: Other windows
 
     @objc func showSettings(_ sender: Any?) {
-        show("settings", title: "SVGlance Settings") { SettingsView(keeper: self.keeper, addFolder: { self.addFolder(nil) }) }
+        show("settings", title: "SVGlance Settings") {
+            SettingsView(keeper: self.keeper, spaceKey: self.spaceKey, updater: self.updater)
+        }
     }
 
     private func showWelcome() {
         show("welcome", title: "Welcome to SVGlance") {
-            WelcomeView(addFolder: { self.addFolder(nil) }, close: { self.windows["welcome"]?.close() })
+            WelcomeView(
+                turnOn: { self.keeper.coverHome(); self.windows["welcome"]?.close() },
+                choose: { self.windows["welcome"]?.close(); self.showSettings(nil) },
+                useSpaceKey: { self.spaceKey.set(true) })
         }
         windows["welcome"]?.titleVisibility = .hidden
         windows["welcome"]?.titlebarAppearsTransparent = true
@@ -141,9 +147,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         bringForward()
     }
 
+    private var hasWindow: Bool { !viewers.isEmpty || windows.values.contains(where: \.isVisible) }
+
     /// SVGlance lives in the menu bar. It only has a Dock icon and menus while one of its windows is open.
     private func updateDockIcon() {
-        let hasWindow = !viewers.isEmpty || windows.values.contains(where: \.isVisible)
         NSApp.setActivationPolicy(hasWindow ? .regular : .accessory)
     }
 
@@ -171,16 +178,4 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
     #endif
-}
-
-extension NSOpenPanel {
-    static func folders(message: String) -> NSOpenPanel {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = false
-        panel.canChooseDirectories = true
-        panel.allowsMultipleSelection = true
-        panel.message = message
-        panel.prompt = "Choose"
-        return panel
-    }
 }
