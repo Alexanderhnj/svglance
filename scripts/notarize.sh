@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DMG_PATH="${1:-${SVGLANCE_RELEASE_DIR:-/private/tmp/svglance-release}/SVGlance.dmg}"
 
 if [[ ! -f "$DMG_PATH" ]]; then
@@ -12,6 +11,12 @@ fi
 if [[ -n "${NOTARYTOOL_PROFILE:-}" ]]; then
   xcrun notarytool submit "$DMG_PATH" \
     --keychain-profile "$NOTARYTOOL_PROFILE" \
+    --wait
+elif [[ -n "${NOTARY_KEY_PATH:-}" && -n "${NOTARY_KEY_ID:-}" && -n "${NOTARY_ISSUER_ID:-}" ]]; then
+  xcrun notarytool submit "$DMG_PATH" \
+    --key "$NOTARY_KEY_PATH" \
+    --key-id "$NOTARY_KEY_ID" \
+    --issuer "$NOTARY_ISSUER_ID" \
     --wait
 elif [[ -n "${APPLE_ID:-}" && -n "${TEAM_ID:-}" && -n "${APP_SPECIFIC_PASSWORD:-}" ]]; then
   xcrun notarytool submit "$DMG_PATH" \
@@ -29,7 +34,10 @@ Use one of these options:
    xcrun notarytool store-credentials "SVGlance Notary"
    NOTARYTOOL_PROFILE="SVGlance Notary" ./scripts/notarize.sh
 
-2. Environment variables:
+2. App Store Connect API key, which the release workflow uses:
+   NOTARY_KEY_PATH="AuthKey.p8" NOTARY_KEY_ID="KEYID12345" NOTARY_ISSUER_ID="..." ./scripts/notarize.sh
+
+3. Apple ID:
    APPLE_ID="you@example.com" TEAM_ID="TEAMID1234" APP_SPECIFIC_PASSWORD="xxxx-xxxx-xxxx-xxxx" ./scripts/notarize.sh
 EOF
   exit 1

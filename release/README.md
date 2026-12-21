@@ -1,96 +1,34 @@
-# SVGlance Release Checklist
+# Making a release
 
-This checklist is for the GitHub + DMG release flow.
+## The usual way
 
-## One-Time Manual Setup
+1. Set the version and build number in `project.yml` and run `xcodegen`.
+2. Put the date on the version in `CHANGELOG.md`, and update `softwareVersion` in `docs/index.html`.
+3. Merge that to `main`, then push a tag with the same version:
 
-1. Enroll in the Apple Developer Program if you want a normal public macOS install experience.
-2. In Xcode, create or download a `Developer ID Application` certificate.
-3. Configure notarization credentials:
-   - preferred: `xcrun notarytool store-credentials`
-   - alternative: environment variables used by `scripts/notarize.sh`
-4. Create the public GitHub repository.
-5. Confirm the app, docs, and website links point to `https://github.com/Alexanderhnj/svglance`.
+   ```sh
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
 
-Without Developer ID signing and notarization, users can still download the app, but macOS Gatekeeper may block or warn heavily on launch.
+4. The release workflow builds, signs and notarizes the app and makes a draft release. Download the DMG from the draft and
+   try it, then publish the draft. The website's download button and the update check find it from then on.
 
-## Build
+The workflow needs five repository secrets for signing. They are listed at the top of
+[`.github/workflows/release.yml`](../.github/workflows/release.yml).
+
+## By hand
 
 ```sh
+export SVGLANCE_SIGNING_IDENTITY="Developer ID Application"   # leave out for a build that only runs on this Mac
 ./scripts/build-release.sh
-```
-
-Expected output:
-
-- `/private/tmp/svglance-release/SVGlance.xcarchive`
-- `/private/tmp/svglance-release/SVGlance.app`
-
-To use a different release output folder:
-
-```sh
-SVGLANCE_RELEASE_DIR="/path/to/release-folder" ./scripts/build-release.sh
-```
-
-## Package DMG
-
-```sh
 ./scripts/package-dmg.sh
-```
-
-Expected output:
-
-- `/private/tmp/svglance-release/SVGlance.dmg`
-
-The package script uses `release/dmg-background.png` for a branded drag-to-Applications window when Finder automation is available. To force a plain DMG, run:
-
-```sh
-SVGLANCE_SKIP_DMG_STYLING=1 ./scripts/package-dmg.sh
-```
-
-## Notarize
-
-Using a stored notarytool profile:
-
-```sh
-NOTARYTOOL_PROFILE="SVGlance Notary" ./scripts/notarize.sh
-```
-
-Using Apple ID credentials:
-
-```sh
-APPLE_ID="you@example.com" TEAM_ID="TEAMID1234" APP_SPECIFIC_PASSWORD="xxxx-xxxx-xxxx-xxxx" ./scripts/notarize.sh
-```
-
-## Verify
-
-```sh
+NOTARYTOOL_PROFILE="SVGlance Notary" ./scripts/notarize.sh    # run it without anything to see the other ways to sign in
 ./scripts/verify-release.sh
 ```
 
-For a fully public release, the verification should pass signing checks and Gatekeeper checks after notarization and stapling.
+Everything ends up in `/private/tmp/svglance-release`. That keeps it away from iCloud, which adds data that breaks
+signing. Set `SVGLANCE_RELEASE_DIR` to use another folder.
 
-## GitHub Release
-
-1. Update `CHANGELOG.md` date for `1.0.0`.
-2. Commit and tag:
-
-```sh
-git tag v1.0.0
-```
-
-3. Create a GitHub release named `SVGlance 1.0.0`.
-4. Upload `/private/tmp/svglance-release/SVGlance.dmg`.
-5. Include the SHA-256 checksum:
-
-```sh
-shasum -a 256 /private/tmp/svglance-release/SVGlance.dmg
-```
-
-## Homebrew Later
-
-After the GitHub release exists, create a cask with:
-
-- app name: `SVGlance`
-- bundle ID: `com.svglance.app`
-- URL: GitHub release DMG URL
-- SHA-256: checksum from the uploaded DMG
+The layout of the DMG window is set through Finder. Where that is not possible, as in the release workflow without a
+screen, the DMG works but has a plain window. `SVGLANCE_SKIP_DMG_STYLING=1` skips it.

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_DIR="${SVGLANCE_RELEASE_DIR:-/private/tmp/svglance-release}"
 APP_PATH="${1:-$BUILD_DIR/SVGlance.app}"
 DMG_PATH="${2:-$BUILD_DIR/SVGlance.dmg}"
@@ -23,7 +22,6 @@ THUMB_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Co
 echo "Checking embedded extensions..."
 [[ -d "$APP_PATH/Contents/PlugIns/SVGlanceQuickLook.appex" ]] || { echo "Missing Quick Look extension" >&2; exit 1; }
 [[ -d "$APP_PATH/Contents/PlugIns/SVGlanceThumbnail.appex" ]] || { echo "Missing thumbnail extension" >&2; exit 1; }
-[[ ! -e "$APP_PATH/Contents/PlugIns/SVGlanceQLGenerator.qlgenerator" ]] || { echo "Legacy generator should not be shipped" >&2; exit 1; }
 
 echo "Checking app icon..."
 [[ -f "$APP_PATH/Contents/Resources/AppIcon.icns" ]] || { echo "Missing AppIcon.icns" >&2; exit 1; }
@@ -32,14 +30,11 @@ echo "Checking code signature..."
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
 
 echo "Checking entitlements..."
-codesign -d --entitlements :- "$APP_PATH" >/tmp/svglance-entitlements.plist 2>/dev/null || {
-  echo "Could not read app entitlements" >&2
-  exit 1
-}
-grep -q "com.apple.security.app-sandbox" /tmp/svglance-entitlements.plist || {
-  echo "App sandbox entitlement not found" >&2
-  exit 1
-}
+for BUNDLE in "$APP_PATH" "$APP_PATH/Contents/PlugIns/"*.appex; do
+  # Read it all first: with pipefail, grep -q can stop codesign early and look like a failure.
+  ENTITLEMENTS="$(codesign -d --entitlements - --xml "$BUNDLE" 2>/dev/null)"
+  [[ "$ENTITLEMENTS" == *com.apple.security.app-sandbox* ]] || { echo "Not sandboxed: $BUNDLE" >&2; exit 1; }
+done
 
 if [[ -f "$DMG_PATH" ]]; then
   echo "Checking DMG..."

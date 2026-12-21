@@ -22,6 +22,7 @@ mkdir -p "$STAGE_DIR"
 ditto "$APP_PATH" "$STAGE_DIR/SVGlance.app"
 ln -s /Applications "$STAGE_DIR/Applications"
 
+
 rm -f "$DMG_PATH" "$RW_DMG_PATH"
 
 hdiutil create \
@@ -116,6 +117,7 @@ hdiutil convert "$RW_DMG_PATH" \
   -o "$DMG_PATH" >/dev/null
 
 rm -f "$RW_DMG_PATH"
+if [[ -n "${SVGLANCE_SIGNING_IDENTITY:-}" ]]; then codesign --sign "$SVGLANCE_SIGNING_IDENTITY" --timestamp "$DMG_PATH"; fi
 
 echo "DMG ready:"
 echo "  $DMG_PATH"
