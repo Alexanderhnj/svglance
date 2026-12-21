@@ -1,31 +1,35 @@
 import Cocoa
 import Quartz
-import WebKit
 
-final class PreviewViewController: NSViewController, QLPreviewingController {
-    private var webView: WKWebView!
-
+final class PreviewViewController: NSViewController, @preconcurrency QLPreviewingController {
     override func loadView() {
-        let configuration = WKWebViewConfiguration()
-        configuration.defaultWebpagePreferences.allowsContentJavaScript = false
-
-        let view = NSView(frame: NSRect(x: 0, y: 0, width: 800, height: 600))
-        view.wantsLayer = true
-        view.layer?.backgroundColor = NSColor.clear.cgColor
-
-        let webView = WKWebView(frame: view.bounds, configuration: configuration)
-        webView.autoresizingMask = [.width, .height]
-        webView.setValue(false, forKey: "drawsBackground")
-        view.addSubview(webView)
-
-        self.webView = webView
-        self.view = view
-        preferredContentSize = NSSize(width: 800, height: 600)
+        view = PreviewView(frame: NSRect(x: 0, y: 0, width: 800, height: 600))
     }
 
-    func preparePreviewOfFile(at url: URL, completionHandler handler: @escaping (Error?) -> Void) {
-        let document = SVGlanceSVGRenderer.document(forFileAt: url)
-        webView.loadHTMLString(document.html, baseURL: nil)
-        handler(nil)
+    func preparePreviewOfFile(at url: URL) async throws {
+        let artwork = try await Task.detached { try SVGArtwork.load(url, limit: SVGArtwork.iconLimit) }.value
+        (view as? PreviewView)?.artwork = artwork
+        view.setAccessibilityLabel(url.lastPathComponent)
+        let largest = max(artwork.size.width, artwork.size.height)
+        let scale = min(8, max(1, 560 / largest)), limit = 900 / largest
+        preferredContentSize = NSSize(
+            width: max(320, artwork.size.width * min(scale, limit) + 96),
+            height: max(240, artwork.size.height * min(scale, limit) + 96))
+    }
+}
+
+final class PreviewView: NSView {
+    var artwork: SVGArtwork? {
+        didSet { needsDisplay = true }
+    }
+
+    override func isAccessibilityElement() -> Bool { true }
+    override func accessibilityRole() -> NSAccessibility.Role? { .image }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard let artwork, let context = NSGraphicsContext.current?.cgContext else { return }
+        Backdrop.automatic.resolved(for: artwork.tone).draw(in: bounds, square: 16, context: context)
+        let margin = max(16, min(bounds.width, bounds.height) * 0.08)
+        artwork.draw(in: artwork.size.fitted(in: bounds.insetBy(dx: margin, dy: margin)))
     }
 }
